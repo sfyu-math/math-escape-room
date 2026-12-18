@@ -1,0 +1,17 @@
+《時空經緯儀：失落的古文明密鑰》數學密室逃脫
+
+開啟方式：雙擊「數學密室逃脫_時空經緯儀.html」即可遊玩，除 Padlet 外部連結外不需網路。
+重要：各關卡配樂放在同資料夾的「assets/music」裡，第 3 關「萬花之境」、第 4 關「黃石聖火」、第 5 關「天壇・八卦謎陣」皆已原生整合在 HTML 內，富士山、黃石與天壇八卦城圖片放在「assets」裡，移動或複製時請整包一起帶走，不要只拿 HTML 檔，否則各關配樂不會播放、關卡圖片也無法顯示。
+內容：7 關（5 主線＋2 加分）、小組 iPad／大屏模式、線索筆記、提示 1 兩分鐘後解鎖、後續提示完成小任務（最終提示分段解說）、教師閘門與控制台、Padlet 設定、進度碼匯出／匯入、配樂控制。
+教師控制台 PIN 與各關通行碼沿用原完整版設定。每一關都有「教師試玩：工具列」，開啟需輸入教師密碼（與教師控制台 PIN 相同，驗證通過後本次開啟期間全關通用，關閉頁面後需重新輸入），工具列可顯示解答、一鍵解鎖本關、一鍵跳關。第 1 關四座石碑為一題一頁，完成一題才能進下一題。
+進度保存在瀏覽器本機；跨裝置請用進度碼匯出／匯入。前端程式中的答案無法保密，正式課堂請配合教師閘門與 Padlet 流程控場。
+
+各關卡配樂（進入關卡自動播放並循環，可用頁面右上配樂控制台調整音量／靜音／開關）：
+第1關 瑞士少女峰："A Blizzard's Requiem" Erick Gaya（Pixabay 授權）
+第2關 埃及尼羅："Oracle Desert" Nver Avetyan（Pixabay 授權）
+第3關 富士山："Japanese Battle"（Pixabay 授權）
+第4關 黃石："Hard Rock Extreme Sports Action" AlexRockBeat（Pixabay 授權）
+第5關 天壇："Dark Temple Trap"（Pixabay 授權）
+第6關 馬雅："Five Armies" Kevin MacLeod (incompetech.com) Licensed under Creative Commons: By Attribution 4.0 License http://creativecommons.org/licenses/by/4.0/
+第7關 亞馬遜："Brazil" Dmitrii Spis（Pixabay 授權）
+Pixabay 授權音樂可用於教學網頁，但請勿把音檔單獨販售或散布。
