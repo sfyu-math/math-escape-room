@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="description" content="七、八年級跨單元數學密室逃脫：七大古文明關卡、小組 iPad 與大屏模式、提示冷卻、Padlet 討論與進度碼接關。">
+  <meta name="description" content="七、八年級跨單元數學密室逃脫：七大古文明關卡、小組 iPad 與大屏模式、關卡內分級提示、Padlet 討論與進度碼接關。">
   <meta name="theme-color" content="#1a1410">
   <link rel="icon" href="data:,">
   <title>時空經緯儀：失落的古文明密鑰</title>
@@ -3025,6 +3025,23 @@ body.finale-panoramic .app-shell {
   flex-wrap: wrap;
   gap: 8px;
 }
+.finale-next-passcode {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border: 1.5px dashed rgba(245, 216, 135, 0.85);
+  border-radius: 12px;
+  background: rgba(245, 216, 135, 0.14);
+  color: #fff3cf;
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+.finale-next-passcode code {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 1.25rem;
+  letter-spacing: 0.14em;
+  color: #ffe9a8;
+}
 .finale-actions {
   margin-top: 12px;
   display: flex;
@@ -3407,7 +3424,7 @@ body.finale-panoramic .app-shell {
   padding:10px 14px; font-size:22px; letter-spacing:.12em; text-align:center; font-variant-numeric:tabular-nums; }
 .ys4 .ys-codeinput:focus { outline:2px solid var(--ys-ember); outline-offset:1px; }
 .ys4 .ys-rowflex { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:14px; }
-/* 提示：提示 1 兩分鐘後解鎖，後續提示完成小任務 */
+/* 提示：提示 1 依教師設定等待（預設 2 分鐘）後解鎖，後續提示完成小任務 */
 .ys4 .ys-hints { margin-top:16px; border:1px solid var(--ys-line); border-radius:18px; padding:14px 18px; background:rgba(23,18,14,.6); }
 .ys4 .ys-hints h3 { margin:0 0 10px; font-size:15px; color:var(--ys-dim); letter-spacing:.15em; }
 .ys4 .ys-hintbtns { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
@@ -3505,6 +3522,39 @@ body.finale-panoramic .app-shell {
 .ys4 .ys-cell:hover:not(:disabled) { border-color:var(--ys-teal); }
 .ys4 .ys-cell.punched { background:#12312f; border-color:var(--ys-teal); color:#aef0ec; cursor:default; }
 .ys4 .ys-cell.punched::after { content:attr(data-letter); position:absolute; top:2px; right:7px; font-size:13px; color:var(--ys-ember2); }
+.ys4 .ys-cells-wrap { position:relative; }
+.ys4 .ys-cell:disabled:not(.punched) { opacity:.5; cursor:not-allowed; }
+.ys4 .ys-freeze { position:absolute; inset:-6px; z-index:5; display:flex; align-items:center; justify-content:center;
+  background:rgba(8,18,26,.82); backdrop-filter:blur(2px); border:1.5px solid rgba(125,211,252,.65);
+  border-radius:16px; padding:16px; text-align:center; }
+.ys4 .ys-freeze-card { max-width:430px; }
+.ys4 .ys-freeze-title { font-family:"Noto Serif TC",serif; font-size:26px; font-weight:900; color:#bae6fd; letter-spacing:.08em; }
+.ys4 .ys-freeze p { margin:8px 0; color:#e0f2fe; }
+.ys4 .ys-freeze .ys-freeze-warn { font-size:21px; font-weight:900; color:#fda4af; }
+.ys4 .ys-freeze-count { font-size:58px; font-weight:900; color:#fff; line-height:1.1;
+  font-variant-numeric:tabular-nums; text-shadow:0 0 24px rgba(125,211,252,.65); }
+.ys4 .ys-freeze .ys-freeze-note { font-size:14px; color:#bae6fd; }
+.ys4 .ys-freeze-teacher-btn { margin-top:10px; padding:10px 16px; border-radius:999px;
+  border:1.5px solid rgba(125,211,252,.8); background:rgba(14,116,144,.55); color:#e0f2fe;
+  font-size:15px; font-weight:900; cursor:pointer; }
+.ys4 .ys-freeze-teacher-btn:hover, .ys4 .ys-freeze-teacher-btn:focus-visible {
+  background:rgba(8,145,178,.75); outline:2px solid #bae6fd; outline-offset:2px; }
+/* 共用防亂猜凍結覆蓋層（冷卻閥拉桿／樂章排序／提示小任務） */
+.freeze-overlay { position:absolute; inset:-6px; z-index:6; display:flex; align-items:center; justify-content:center;
+  background:rgba(8,18,26,.86); backdrop-filter:blur(2px); border:1.5px solid rgba(125,211,252,.65);
+  border-radius:16px; padding:16px; text-align:center; }
+.freeze-card { max-width:430px; position:sticky; top:clamp(110px, 38vh, 340px); }
+.freeze-title { font-family:"Noto Serif TC",serif; font-size:26px; font-weight:900; color:#bae6fd; letter-spacing:.08em; }
+.freeze-overlay p { margin:8px 0; color:#e0f2fe; line-height:1.6; }
+.freeze-overlay .freeze-warn { font-size:21px; font-weight:900; color:#fda4af; }
+.freeze-count { font-size:58px; font-weight:900; color:#fff; line-height:1.1;
+  font-variant-numeric:tabular-nums; text-shadow:0 0 24px rgba(125,211,252,.65); }
+.freeze-overlay .freeze-note { font-size:14px; color:#bae6fd; }
+.freeze-teacher-btn { margin-top:10px; padding:10px 16px; border-radius:999px; min-height:44px;
+  border:1.5px solid rgba(125,211,252,.8); background:rgba(14,116,144,.55); color:#e0f2fe;
+  font-size:15px; font-weight:900; cursor:pointer; font-family:inherit; }
+.freeze-teacher-btn:hover, .freeze-teacher-btn:focus-visible {
+  background:rgba(8,145,178,.75); outline:2px solid #bae6fd; outline-offset:2px; }
 .ys4 .ys-slots { display:flex; gap:8px; justify-content:center; margin:16px 0 4px; flex-wrap:wrap; }
 .ys4 .ys-slot { width:46px; height:56px; border:2px dashed var(--ys-line); border-radius:10px; display:flex;
   align-items:center; justify-content:center; font-size:26px; font-weight:900; color:var(--ys-ember2); background:#171310; }
@@ -4591,6 +4641,78 @@ body.finale-panoramic .app-shell {
   border-color: #8f6a20;
 }
 
+/* ===== 關卡內分級提示（全關共用規則；不再使用上方全域提示） ===== */
+.local-hints {
+  margin: 16px 0;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1.5px solid rgba(197,155,72,.58);
+  background: linear-gradient(165deg, rgba(35,27,20,.97), rgba(22,24,38,.97));
+  color: #f7ecd2;
+  box-shadow: 0 12px 28px rgba(0,0,0,.24);
+  line-height: 1.7;
+}
+.local-hints * { box-sizing: border-box; }
+.local-hints-head {
+  display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline;
+  justify-content: space-between; margin-bottom: 10px;
+}
+.local-hints-title { font-family: "Noto Serif TC", serif; font-size: 1.08rem; font-weight: 900; color: #ffe9c4; }
+.local-hints-rule { font-size: .86rem; color: #d8c9a8; }
+.local-hint-topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; }
+.local-hint-topic {
+  min-height: 42px; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid rgba(240,215,140,.42); background: rgba(255,255,255,.06);
+  color: #f7ecd2; font: inherit; font-weight: 800;
+}
+.local-hint-topic.active { background: #f0d78c; color: #2b1e12; border-color: #ffe9c4; }
+.local-hint-current { font-weight: 900; color: #9be7e2; margin: 4px 0 10px; }
+.local-hint-box {
+  margin-top: 10px; padding: 12px 14px; border-radius: 13px;
+  border: 1px solid rgba(255,176,58,.42); background: rgba(255,176,58,.08);
+  color: #fff7e6; overflow-wrap: anywhere;
+}
+.local-hint-box .local-hint-label { color: #ffb03a; font-weight: 900; margin-right: 8px; }
+.local-hint-box ol { margin: 6px 0; padding-left: 1.45em; }
+.local-hint-actions { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-top: 13px; }
+.local-hint-btn {
+  min-height: 46px; padding: 10px 17px; border-radius: 12px; cursor: pointer;
+  border: 1.5px solid #c59b48; background: linear-gradient(180deg,#f6df9b,#d9ad55);
+  color: #2b1e12; font: inherit; font-weight: 900;
+}
+.local-hint-btn:disabled { opacity: .58; cursor: not-allowed; filter: grayscale(.25); }
+.local-hint-task {
+  position: relative; margin-top: 13px; padding: 14px; border-radius: 14px;
+  border: 1.5px dashed rgba(111,227,224,.68); background: rgba(57,198,192,.09);
+}
+.local-hint-task-label { color: #8ff3ee; font-weight: 900; margin-right: 8px; }
+.local-hint-task-q { font-size: 1.05rem; font-weight: 800; margin: 9px 0; color: #ffffff; }
+.local-hint-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.local-hint-opt {
+  flex: 1 1 42%; min-height: 46px; padding: 10px 13px; border-radius: 11px; cursor: pointer;
+  border: 1.5px solid rgba(240,215,140,.45); background: rgba(255,255,255,.08);
+  color: #fff7e6; font: inherit; font-weight: 800;
+}
+.local-hint-opt:hover:not(:disabled), .local-hint-topic:hover { border-color: #ffe9c4; }
+.local-hint-opt:disabled { opacity: .5; cursor: not-allowed; }
+.local-hint-inputs { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; margin-top: 10px; }
+.local-hint-inputs input {
+  width: 112px; min-height: 46px; padding: 7px 10px; border-radius: 10px;
+  border: 1.5px solid rgba(255,255,255,.38); background: rgba(0,0,0,.38);
+  color: #ffffff; font: inherit; font-weight: 800; text-align: center;
+}
+.local-hint-msg { min-height: 1.45em; margin-top: 9px; color: #ffb3b5; font-weight: 700; }
+.local-hint-teacher {
+  margin-top: 10px; min-height: 44px; padding: 9px 14px; border-radius: 11px; cursor: pointer;
+  border: 1.5px solid rgba(87,211,140,.72); background: rgba(87,211,140,.16);
+  color: #dcffe9; font: inherit; font-weight: 900;
+}
+@media (max-width: 560px) {
+  .local-hints { padding: 13px; }
+  .local-hint-opt { flex-basis: 100%; }
+  .local-hint-btn { width: 100%; }
+}
+
   </style>
 
 <style id="modern-2026">
@@ -4691,11 +4813,6 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
             <span id="clue-count-badge" class="wax-seal-badge">0/4</span>
           </button>
 
-          <button id="btn-hint" class="btn btn-sm btn-ghost hidden" type="button" title="提示系統">
-            <span>💡 提示</span>
-            <span id="hint-timer-badge"></span>
-          </button>
-
           <button id="btn-padlet" class="btn btn-sm btn-ghost" type="button" title="Padlet 討論板">
             <span>📌 Padlet</span>
           </button>
@@ -4779,7 +4896,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
       <section id="screen-lobby" class="lobby-screen">
         <div class="parchment-panel lobby-hero">
           <div id="lobby-emblem" class="lobby-astrolabe-hero"></div>
-          <span class="wax-seal-badge">皇家探險學會機密檔案</span>
+          <span class="wax-seal-badge" id="version-badge">皇家探險學會機密檔案・課堂討論版</span>
           <h2 id="lobby-title">《時空經緯儀：失落的古文明密鑰》</h2>
           <p id="lobby-story-intro">
             1899 年，皇家探險學會的時空經緯儀突然啟動，將你們的小隊捲入七大古文明的時空裂縫。唯有解開每一關的數學機關、收集四方密鑰碎片，才能重啟經緯儀回到現代！
@@ -4789,9 +4906,9 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
           <div id="lobby-expedition-map" class="lobby-expedition-map" aria-label="古文明關卡一覽"></div>
           <div class="class-flow" aria-label="課堂進行方式">
             <div><strong>① 小組解謎</strong><span>每組一台 iPad 操作機關；大屏同步呈現故事與共同題目。</span></div>
-            <div><strong>② 先想 2 分鐘</strong><span>每關開始 2 分鐘後才開放初階提示，進階提示以小挑戰兌換提示卡。</span></div>
-            <div><strong>③ Padlet 提交</strong><span>上傳答案與數學理由，全班討論、投票後由教師揭曉。</span></div>
-            <div><strong>④ 教師閘門</strong><span>主線完成後輸入教師通行碼前往下一關；進度碼可跨 iPad 接關。</span></div>
+            <div><strong>② 先想再看提示</strong><span>提示都在各關卡、每一幕與每一題下方：提示 1 依教師設定等待（預設 2 分鐘）後解鎖，後續提示完成小任務解鎖。</span></div>
+            <div><strong id="flow-step3-title">③ Padlet 提交</strong><span id="flow-step3-text">上傳答案與數學理由，全班討論、投票後由教師揭曉。</span></div>
+            <div><strong id="flow-step4-title">④ 教師閘門</strong><span id="flow-step4-text">主線完成後輸入教師通行碼前往下一關；進度碼可跨 iPad 接關。</span></div>
           </div>
 
           <!-- 自動偵測到的本機存檔 -->
@@ -4878,7 +4995,10 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
                   前往下一關 ➔
                 </button>
                 <button id="btn-replay-panoramic" class="btn btn-brass btn-sm hidden" type="button">
-                  🏆 重溫全景破關大典
+                  🏆 回顧破關宣言
+                </button>
+                <button id="btn-replay-stage" class="btn btn-sm hidden" type="button">
+                  🔁 再次重新挑戰本關
                 </button>
               </div>
             </div>
@@ -4924,64 +5044,19 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
 
   <!-- ==================== 彈出視窗區 ==================== -->
 
-  <!-- 1. 提示系統 Modal -->
-  <div id="modal-hint" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-dialog">
-      <div class="modal-header">
-        <h3>💡 探險隊提示系統</h3>
-        <button class="modal-close" data-close="modal-hint" type="button">✕</button>
-      </div>
-      <div class="modal-body">
-        <!-- 狀態 A：冷卻中 -->
-        <div id="hint-state-cooldown" class="hidden">
-          <p>為了鼓勵團隊獨立思考，本關提示尚在冷卻中：</p>
-          <div id="hint-countdown-display" class="cooldown-timer">02:00</div>
-          <p style="text-align: center; color: var(--ink-secondary); margin-top: 8px;">
-            請先與隊友討論、嘗試操作場上的數學機關！
-          </p>
-        </div>
-
-        <!-- 狀態 B：初階提示已解鎖 -->
-        <div id="hint-state-preliminary" class="hidden">
-          <div class="hint-reveal-box">
-            <h4>📜 初階提示</h4>
-            <p id="hint-preliminary-text" style="margin-bottom: 0;"></p>
-          </div>
-
-          <div id="hint-minitask-block" class="mini-task-card" style="margin-top: 12px;">
-            <h4>🧮 解鎖「進階提示卡」：數學小挑戰</h4>
-            <p style="font-size: 0.92rem; color: var(--ink-secondary);">
-              回答以下 2 題基礎確認題，即可獲得更具體的解題關鍵！
-            </p>
-            <div id="minitask-questions"></div>
-            <div id="minitask-feedback" class="feedback-banner hidden"></div>
-            <button id="btn-submit-minitask" class="btn btn-primary" type="button" style="margin-top: 10px;">
-              驗證並領取進階提示
-            </button>
-          </div>
-
-          <div id="hint-advanced-block" class="hint-reveal-box advanced hidden" style="margin-top: 12px;">
-            <h4>✨ 進階提示卡</h4>
-            <p id="hint-advanced-text" style="margin-bottom: 0;"></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. 教師閘門通行碼 Modal -->
+  <!-- 1. 教師閘門通行碼 Modal -->
   <div id="modal-gate" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-dialog">
       <div class="modal-header">
-        <h3>🔐 教師閘門通行驗證</h3>
+        <h3 id="gate-modal-title">🔐 教師閘門通行驗證</h3>
         <button class="modal-close" data-close="modal-gate" type="button">✕</button>
       </div>
       <div class="modal-body">
-        <p>
+        <p id="gate-modal-desc">
           課堂節奏控制：確認已上傳想法至 Padlet，並向老師領取本關通行碼，即可開啟下一段時空通道。
         </p>
         <form id="gate-form" style="display: flex; flex-direction: column; gap: 12px;">
-          <label for="input-gate-passcode"><strong>輸入教師通行碼</strong></label>
+          <label for="input-gate-passcode"><strong id="gate-modal-label">輸入教師通行碼</strong></label>
           <input
             id="input-gate-passcode"
             class="input-brass"
@@ -4997,7 +5072,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     </div>
   </div>
 
-  <!-- 3. 探險線索筆記 Modal -->
+  <!-- 2. 探險線索筆記 Modal -->
   <div id="modal-journal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-wide">
       <div class="modal-header">
@@ -5013,7 +5088,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     </div>
   </div>
 
-  <!-- 4. 進度碼匯出 / 匯入 Modal -->
+  <!-- 3. 進度碼匯出 / 匯入 Modal -->
   <div id="modal-save-code" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -5060,7 +5135,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     </div>
   </div>
 
-  <!-- 5. 教師控制台 Modal -->
+  <!-- 4. 教師控制台 Modal -->
   <div id="modal-teacher" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-dialog modal-wide">
       <div class="modal-header">
@@ -5100,15 +5175,21 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
               </label>
 
               <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
-                <label for="select-hint-cooldown"><strong>提示冷卻時間：</strong></label>
+                <label for="select-hint-cooldown"><strong>提示 1 等待時間：</strong></label>
                 <select id="select-hint-cooldown" class="input-brass">
                   <option value="0">0 分鐘（立即開放）</option>
+                  <option value="1">1 分鐘</option>
                   <option value="2" selected>2 分鐘（預設）</option>
                   <option value="3">3 分鐘</option>
-                  <option value="4">4 分鐘</option>
                   <option value="5">5 分鐘</option>
+                  <option value="custom">自訂分鐘數</option>
                 </select>
+                <label for="input-hint-cooldown-custom"><strong>自訂：</strong></label>
+                <input id="input-hint-cooldown-custom" class="input-brass" type="number" min="0" max="30" step="0.5" value="2" style="width:96px;" aria-label="自訂提示等待分鐘數">
+                <span>分鐘（0～30，可填 0.5 的倍數）</span>
+                <span id="hint-cooldown-current" role="status" style="font-weight:800;"></span>
               </div>
+              <p style="margin:0;font-size:.9rem;color:var(--ink-secondary);">此設定只在教師控制台調整，套用到所有關卡每一幕、每一題的提示 1；提示 2 以後仍須完成小任務，教師試玩模式免等待。</p>
 
               <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
                 <label for="input-padlet-url"><strong>班級 Padlet 網址：</strong></label>
@@ -5133,7 +5214,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     </div>
   </div>
 
-  <!-- 6. Padlet 討論板 Modal -->
+  <!-- 5. Padlet 討論板 Modal -->
   <div id="modal-padlet" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -5153,7 +5234,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     </div>
   </div>
 
-  <!-- 7. 全螢幕全景破關大典 Overlay（全七大關卡共用） -->
+  <!-- 6. 全螢幕全景破關大典 Overlay（全七大關卡共用） -->
   <div id="finale-cinema-overlay" class="finale-overlay hidden" role="dialog" aria-modal="true" aria-label="全景破關大典">
     <div class="finale-top-hud">
       <div class="finale-seal" id="finale-seal-badge">★ 皇家探險學會・全景破關大典 ★</div>
@@ -5181,11 +5262,13 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         <div class="finale-decl-kicker" id="finale-decl-kicker">【皇家探險學會・破關宣言】</div>
         <div class="finale-decl-body" id="finale-decl-body"></div>
         <div class="finale-decl-meta" id="finale-decl-meta"></div>
+        <div class="finale-next-passcode hidden" id="finale-next-passcode"></div>
         <div class="finale-actions">
           <button id="btn-finale-replay-music" class="btn btn-brass btn-sm hidden" type="button">🎼 重播四樂章交響詩</button>
           <button id="btn-finale-go-ext" class="btn btn-primary btn-sm" type="button">✨ 挑戰延伸任務（賺取線索）</button>
           <button id="btn-finale-open-gate" class="btn btn-success btn-sm" type="button">🔐 領取通行碼 / 下一關 ➔</button>
           <button id="btn-finale-panorama" class="btn btn-sm btn-ghost-light hidden" type="button">🗻 欣賞富士山全景</button>
+            <button id="btn-finale-replay-stage" class="btn btn-sm btn-ghost-light" type="button">🔁 再次重新挑戰本關</button>
           <button id="btn-finale-close" class="btn btn-sm btn-ghost-light" type="button">✕ 返回關卡介面</button>
         </div>
       </div>
@@ -5749,7 +5832,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         gatePasscode: 'FUJI03',
         mainChallenge: {
           title: '萬花之境・五道試煉',
-          instructions: '富士山結界裡的五道試煉依序解鎖：熔岩初渡（第一步有落點預覽）→ 翻轉真相 → 四塔真門 → 雪鏡奪寶 → 分身之術。每道任務的第一個提示須等 2 分鐘才能點開，後續提示須完成小任務才能點閱。五道任務全數完成後，將舉行過關宣言並欣賞富士山全景。',
+          instructions: '富士山結界裡的五道試煉依序解鎖：熔岩初渡（第一步有落點預覽）→ 翻轉真相 → 四塔真門 → 雪鏡奪寶 → 分身之術。每道任務的第一個提示須依教師設定等待（預設 2 分鐘）才能點開，後續提示須完成小任務才能點閱。五道任務全數完成後，將舉行過關宣言並欣賞富士山全景。',
           type: 'symmetry-maze',
           missions: [
             {
@@ -5872,7 +5955,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
           clueReward: 'clue-3'
         },
 
-        preliminaryHint: '五道試煉各有自己的提示：每道任務的第一個提示 2 分鐘後解鎖，後續提示完成小任務後解鎖，請先在任務內看提示。方向提醒：對稱軸是出發點與落點的中垂線；翻轉真相先把圖騰在腦中轉正再找對稱軸；四塔真門看左／右側影是否互為鏡像。',
+        preliminaryHint: '五道試煉各有自己的提示：每道任務的第一個提示依教師設定等待（預設 2 分鐘）後解鎖，後續提示完成小任務後解鎖，請先在任務內看提示。方向提醒：對稱軸是出發點與落點的中垂線；翻轉真相先把圖騰在腦中轉正再找對稱軸；四塔真門看左／右側影是否互為鏡像。',
         miniTask: [
           {
             id: 's3-m1',
@@ -5915,7 +5998,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         gatePasscode: 'PYTHAG04',
         mainChallenge: {
           title: '黃石聖火・三幕封印',
-          instructions: '三幕依序解鎖：幕一「失落的監測站」拉出最短峽谷冷卻線開啟裝備箱；幕二「冷卻閥聯動降壓」讓三座閥門同時轉至正確刻度洩壓；幕三「畢氏旋轉之鎖」鑿開六道方根光孔，再旋轉並翻面轉盤投射密語。每幕的第一個提示須等 2 分鐘才能點開，後續提示須完成小任務才能點閱。三幕全數完成後，將舉行過關宣言並欣賞黃石全景。',
+          instructions: '三幕依序解鎖：幕一「失落的監測站」拉出最短峽谷冷卻線開啟裝備箱；幕二「冷卻閥聯動降壓」讓三座閥門同時轉至正確刻度洩壓；幕三「畢氏旋轉之鎖」鑿開六道方根光孔，再旋轉並翻面轉盤投射密語。每幕的第一個提示須依教師設定等待（預設 2 分鐘）才能點開，後續提示須完成小任務才能點閱。三幕全數完成後，將舉行過關宣言並欣賞黃石全景。',
           type: 'yellowstone-three-acts',
           answer: 'GEYSER'
         },
@@ -5931,7 +6014,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
           clueReward: 'clue-4'
         },
 
-        preliminaryHint: '三幕各有自己的提示：每幕的第一個提示 2 分鐘後解鎖，後續提示完成小任務後解鎖，請先在幕內看提示。方向提醒：幕一想想鏡子裡的虛影；幕二三座閥門的已知條件各不相同；幕三先把每份物證的答案化為單一根號 √□。',
+        preliminaryHint: '三幕各有自己的提示：每幕的第一個提示依教師設定等待（預設 2 分鐘）後解鎖，後續提示完成小任務後解鎖，請先在幕內看提示。方向提醒：幕一想想鏡子裡的虛影；幕二三座閥門的已知條件各不相同；幕三先把每份物證的答案化為單一根號 √□。',
         miniTask: [
           {
             id: 's4-m1',
@@ -5969,7 +6052,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         gatePasscode: 'BAGUA05',
         mainChallenge: {
           title: '八卦石碑一元二次方程式、翻面組大迷宮與探路讀碼',
-          instructions: '本關分為三階段：(1) 解開 8 塊八卦石碑背面的一元二次方程式（兩根皆為整數，不分先後），依兩根的正負與奇偶判斷對應卦位；(2) 將石碑翻到正面露出迷宮，轉正至出口朝外後貼入解謎盤，組合成完整的八卦大迷宮；(3) 點擊任一卦位沿真實通道探路，依規則篩選字母拼出英文數字，順外圈逆時針箭頭（乾→兌→離→震→坤→艮→坎→巽）讀出 8 位密碼啟動天壇封印！提示 1 兩分鐘後解鎖，後續提示完成小任務，最終提示分段解說。',
+          instructions: '本關分為三階段：(1) 解開 8 塊八卦石碑背面的一元二次方程式（兩根皆為整數，不分先後），依兩根的正負與奇偶判斷對應卦位；(2) 將石碑翻到正面露出迷宮，轉正至出口朝外後貼入解謎盤，組合成完整的八卦大迷宮；(3) 點擊任一卦位沿真實通道探路，依規則篩選字母拼出英文數字，順外圈逆時針箭頭（乾→兌→離→震→坤→艮→坎→巽）讀出 8 位密碼啟動天壇封印！每題提示 1 依教師設定等待（預設 2 分鐘）後解鎖，後續提示完成小任務，最終提示分段解說。',
           type: 'bagua-finale',
           baguaPasscode: '59438377',
           convergencePasscode: '4326' // Stage 1-4 匯聚密鑰: 4, 3, 2, 6（選填匯聚）
@@ -7214,6 +7297,15 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     var currentBGM = null;
     var pendingBGM = null;
     var manualTrackLock = false;
+    // Auditioning a track in the music console only holds while the player
+    // stays on the screen where they picked it. Entering another stage (or
+    // the lobby/victory) releases the lock so each stage plays its own BGM.
+    var lastAutoBGMKey = null;
+    var manualLockScreenKey = null;
+    // Stage whose licensed file failed to load; fall back to that stage's
+    // procedural score instead of silence until the file plays again.
+    var fileFallbackKey = null;
+    var fileFallbackStarting = false;
     var bgmGeneration = 0;
 
     var schedulerTimer = null;
@@ -7412,9 +7504,20 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         fileAudio = new Audio();
         fileAudio.loop = true;
         fileAudio.preload = 'auto';
-        fileAudio.addEventListener('playing', function () { emitStateChange(); });
+        fileAudio.addEventListener('playing', function () { fileFallbackKey = null; emitStateChange(); });
         fileAudio.addEventListener('pause', function () { emitStateChange(); });
-        fileAudio.addEventListener('error', function () { emitStateChange(); });
+        fileAudio.addEventListener('error', function () {
+            var failedKey = fileAudioKey;
+            emitStateChange();
+            if (failedKey && LICENSED_TRACKS[failedKey] && fileFallbackKey !== failedKey && isBGMEnabled && !bgmSuspendedForEgypt) {
+                fileFallbackKey = failedKey;
+                currentBGM = null;
+                pendingBGM = null;
+                fileFallbackStarting = true;
+                playBGM(failedKey, manualTrackLock);
+                fileFallbackStarting = false;
+            }
+        });
         applyFileVolume();
         return fileAudio;
     }
@@ -7561,7 +7664,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
                 if (pendingBGM && !currentBGM && isBGMEnabled) {
                     var toPlay = pendingBGM;
                     pendingBGM = null;
-                    playBGM(toPlay);
+                    playBGM(toPlay, manualTrackLock);
                 }
                 emitStateChange();
             }).catch(function () {});
@@ -7581,7 +7684,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
             if (pendingBGM && !currentBGM && isBGMEnabled) {
                 var toPlay2 = pendingBGM;
                 pendingBGM = null;
-                playBGM(toPlay2);
+                playBGM(toPlay2, manualTrackLock);
             }
             emitStateChange();
         }
@@ -8237,11 +8340,23 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
 
     function playBGM(stageKey, isManual) {
         var key = normalizeStageKey(stageKey);
-        if (!isManual && manualTrackLock) {
-            return; // User manually picked a soundtrack to audition
-        }
         if (isManual) {
             manualTrackLock = true;
+            manualLockScreenKey = lastAutoBGMKey;
+            if (fileFallbackKey === key && !fileFallbackStarting) fileFallbackKey = null; // audition retries the file
+        } else {
+            if (fileFallbackKey === key && lastAutoBGMKey !== key) {
+                fileFallbackKey = null; // re-entering the stage retries its file
+            }
+            lastAutoBGMKey = key;
+            if (manualTrackLock && key === manualLockScreenKey) {
+                return; // Auditioning on this screen; keep the picked track
+            }
+            if (manualTrackLock) {
+                // Screen changed: audition ends, this stage's own BGM takes over.
+                manualTrackLock = false;
+                manualLockScreenKey = null;
+            }
         }
         if (bgmSuspendedForEgypt) {
             // Movement is playing: remember the requested track, start it
@@ -8257,7 +8372,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
             emitStateChange();
             return;
         }
-        if (LICENSED_TRACKS[key]) {
+        if (LICENSED_TRACKS[key] && fileFallbackKey !== key) {
             if (currentBGM === key && fileAudio && fileAudioKey === key && !fileAudio.paused) {
                 return;
             }
@@ -8357,6 +8472,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
 
     function setAutoTrack() {
         manualTrackLock = false;
+        manualLockScreenKey = null;
         emitStateChange();
     }
 
@@ -9786,6 +9902,410 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
   }
 
   // =========================================================================
+  // 共用防亂猜凍結：同一機關連續錯誤 3 次，暫時凍結 2 分鐘，跳出倒數並
+  // 顯示「請勿直接隨意猜測答案」；凍結截止時間存入各關進度（gate 物件
+  // {wrong, until}），重新整理不能繞過。教師試玩模式也照樣觸發，凍結
+  // 畫面提供教師專用解除按鈕。套用處：第 4 關幕二冷卻閥拉桿、第 2 關
+  // 四樂章排序、提示小任務（4 選 1 與進階提示小挑戰）。
+  // =========================================================================
+  var FREEZE_GATE_MS = 120000;
+  function freezeGateNorm(g) {
+    if (!g || typeof g !== 'object') g = {};
+    g.wrong = Math.max(0, Math.min(3, Number(g.wrong) || 0));
+    g.until = Number(g.until) || 0;
+    return g;
+  }
+  function freezeGateFrozen(g) { return !!g && (Number(g.until) || 0) > Date.now(); }
+  function freezeGateExpired(g) {
+    if (g && g.until && g.until <= Date.now()) { g.until = 0; g.wrong = 0; return true; }
+    return false;
+  }
+  function freezeGateError(g) {
+    g.wrong = (Number(g.wrong) || 0) + 1;
+    if (g.wrong < 3) return false;
+    g.until = Date.now() + FREEZE_GATE_MS;
+    return true;
+  }
+  function freezeGateReset(g) { if (g) { g.wrong = 0; g.until = 0; } }
+  function freezeGateWarn(g) {
+    var n = Number(g.wrong) || 0;
+    return '（連續錯誤 ' + n + ' / 3，再錯 ' + (3 - n) + ' 次將暫時凍結 2 分鐘）';
+  }
+  function freezeGateFmt(until) {
+    var sec = Math.max(0, Math.ceil((until - Date.now()) / 1000));
+    return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+  }
+  function freezeGateHtml(g, label, teacherOn, note) {
+    return '<div class="freeze-overlay" role="alertdialog" aria-label="' + escapeHtml(label) + '暫時凍結">' +
+      '<div class="freeze-card">' +
+        '<div class="freeze-title">❄ 機關凍結</div>' +
+        '<p>' + escapeHtml(label) + '連續錯誤 3 次，此機關暫時凍結。</p>' +
+        '<p class="freeze-warn">請勿直接隨意猜測答案</p>' +
+        '<div class="freeze-count">' + freezeGateFmt(g.until) + '</div>' +
+        '<p class="freeze-note">倒數結束後自動解除凍結、連續錯誤歸零。' + escapeHtml(note || '請利用這段時間先在紙上算出答案，再作答。') + '</p>' +
+        (teacherOn ? '<button type="button" class="freeze-teacher-btn">👩‍🏫 教師解除凍結</button>' : '') +
+      '</div></div>';
+  }
+  // opts: { onExpire(), onTeacher() }；root 內需含 freezeGateHtml 產生的覆蓋層
+  function freezeGateBind(root, g, opts) {
+    if (!root) return;
+    if (root._freezeGateTimer) { clearInterval(root._freezeGateTimer); root._freezeGateTimer = null; }
+    var overlay = root.querySelector('.freeze-overlay');
+    if (!overlay || !freezeGateFrozen(g)) return;
+    var tBtn = overlay.querySelector('.freeze-teacher-btn');
+    if (tBtn) tBtn.addEventListener('click', function () {
+      freezeGateReset(g); playSFX('unlock');
+      if (opts && opts.onTeacher) opts.onTeacher();
+    });
+    root._freezeGateTimer = setInterval(function () {
+      if (!document.contains(overlay)) {
+        clearInterval(root._freezeGateTimer); root._freezeGateTimer = null; return;
+      }
+      if (!freezeGateFrozen(g)) {
+        clearInterval(root._freezeGateTimer); root._freezeGateTimer = null;
+        if (freezeGateExpired(g)) {
+          playSFX('chime');
+          if (opts && opts.onExpire) opts.onExpire();
+        }
+        return;
+      }
+      var el = overlay.querySelector('.freeze-count');
+      if (el) el.textContent = freezeGateFmt(g.until);
+    }, 250);
+  }
+  global.FreezeGate = {
+    norm: freezeGateNorm, frozen: freezeGateFrozen, expired: freezeGateExpired,
+    error: freezeGateError, reset: freezeGateReset, warn: freezeGateWarn,
+    html: freezeGateHtml, bind: freezeGateBind
+  };
+
+  // =========================================================================
+  // 關卡內分級提示（統一規範）：
+  // - 每一幕／每一題各有獨立主題與計時，第一次進入該題才開始倒數。
+  // - 提示 1 等待時間由教師控制台設定（預設 2 分鐘），學生端不能修改。
+  // - 提示 2 以後必須依序完成小任務；小任務連錯 3 次凍結 2 分鐘。
+  // - 最終提示由各題提供分段解說；教師試玩模式免等待、免小任務。
+  // =========================================================================
+  function hintWaitMs() {
+    var v = Number(global.__mathHintWaitMs);
+    if (!isFinite(v) || v < 0) return 120000;
+    return Math.min(v, 30 * 60000);
+  }
+  function hintWaitLabel() {
+    var minutes = hintWaitMs() / 60000;
+    if (minutes === 0) return '立即';
+    var text = (Math.round(minutes * 10) / 10).toString().replace(/\.0$/, '');
+    return text + ' 分鐘';
+  }
+  function localHintRoot(root) {
+    if (!root || typeof root !== 'object') root = {};
+    if (!root.__localHints || typeof root.__localHints !== 'object') root.__localHints = {};
+    if (!root.__localHintSelections || typeof root.__localHintSelections !== 'object') {
+      root.__localHintSelections = {};
+    }
+    return root;
+  }
+  function localHintTopicState(root, topic) {
+    root = localHintRoot(root);
+    var st = root.__localHints[topic.id];
+    if (!st || typeof st !== 'object') st = root.__localHints[topic.id] = {};
+    if (!Number(st.startedAt)) st.startedAt = Date.now();
+    st.idx = Math.max(0, Math.min(topic.hints.length, Number(st.idx) || 0));
+    st.taskOpen = !!st.taskOpen && st.idx >= 1 && st.idx < topic.hints.length;
+    st.msg = String(st.msg || '');
+    st.freeze = freezeGateNorm(st.freeze);
+    return st;
+  }
+  function mountLocalHints(host, opts) {
+    if (!host || !opts || !Array.isArray(opts.topics) || !opts.topics.length) return null;
+    if (host._localHintTimer) { clearInterval(host._localHintTimer); host._localHintTimer = null; }
+    var root = localHintRoot(opts.stateRoot || {});
+    var selectionKey = opts.selectionKey || 'main';
+    var topics = opts.topics;
+    function topicById(id) {
+      for (var i = 0; i < topics.length; i++) if (topics[i].id === id) return topics[i];
+      return null;
+    }
+    function selectedTopic() {
+      if (opts.forcedTopicId && topicById(opts.forcedTopicId)) return topicById(opts.forcedTopicId);
+      return topicById(root.__localHintSelections[selectionKey]) || topics[0];
+    }
+    function teacherOn() {
+      return typeof opts.teacherMode === 'function' ? !!opts.teacherMode() : !!opts.teacherMode;
+    }
+    function persist() {
+      if (typeof opts.onPersist === 'function') opts.onPersist(root);
+    }
+    function remainingSec(st) {
+      if (teacherOn()) return 0;
+      return Math.max(0, Math.ceil((Number(st.startedAt) + hintWaitMs() - Date.now()) / 1000));
+    }
+    function fmtRemain(sec) {
+      return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+    }
+    function taskFor(topic, next) {
+      return topic.tasks && (topic.tasks[next] || topic.tasks[String(next)]);
+    }
+    function renderTask(topic, st, next) {
+      var task = taskFor(topic, next);
+      if (!task) return '';
+      var frozen = freezeGateFrozen(st.freeze);
+      var controls = '';
+      if (task.type === 'choice') {
+        controls = '<div class="local-hint-opts">' + (task.opts || []).map(function (opt, oi) {
+          return '<button type="button" class="local-hint-opt" data-oi="' + oi + '"' +
+            (frozen ? ' disabled' : '') + '>' + escapeHtml(opt) + '</button>';
+        }).join('') + '</div>';
+      } else if (task.type === 'fraction') {
+        controls = '<div class="local-hint-inputs">' +
+          '<input type="number" inputmode="numeric" class="local-hint-num" aria-label="小任務分子" placeholder="分子">' +
+          '<span aria-hidden="true">／</span>' +
+          '<input type="number" inputmode="numeric" class="local-hint-den" aria-label="小任務分母" placeholder="分母">' +
+          '<button type="button" class="local-hint-btn local-hint-submit"' + (frozen ? ' disabled' : '') + '>確認</button></div>';
+      } else if (task.type === 'factors') {
+        controls = '<div class="local-hint-inputs">' +
+          '<input type="number" inputmode="numeric" class="local-hint-factor" aria-label="因數一">' +
+          '<span>+</span><input type="number" inputmode="numeric" class="local-hint-factor" aria-label="因數二">' +
+          '<span>+</span><input type="number" inputmode="numeric" class="local-hint-factor" aria-label="因數三">' +
+          '<span>= ' + escapeHtml(task.sum) + '</span>' +
+          '<button type="button" class="local-hint-btn local-hint-submit"' + (frozen ? ' disabled' : '') + '>確認</button></div>';
+      } else {
+        controls = '<div class="local-hint-inputs">' +
+          '<input type="number" inputmode="decimal" class="local-hint-number" aria-label="小任務答案" placeholder="輸入答案">' +
+          '<button type="button" class="local-hint-btn local-hint-submit"' + (frozen ? ' disabled' : '') + '>確認</button></div>';
+      }
+      return '<div class="local-hint-task">' +
+        '<span class="local-hint-task-label">小任務</span>答對才能拿到提示 ' + next +
+        '。連續答錯 3 次將暫時凍結 2 分鐘。' +
+        '<div class="local-hint-task-q">' + escapeHtml(task.q) + '</div>' + controls +
+        (teacherOn() ? '<button type="button" class="local-hint-teacher">👩‍🏫 教師直接解鎖提示</button>' : '') +
+        '<div class="local-hint-msg" role="status">' + escapeHtml(st.msg || '') + '</div>' +
+        (frozen ? freezeGateHtml(st.freeze, '提示小任務', teacherOn(),
+          '請利用這段時間先在紙上算出小任務的答案，再作答。') : '') +
+      '</div>';
+    }
+    function unlockNext(topic, st) {
+      if (st.idx >= topic.hints.length) return;
+      freezeGateReset(st.freeze);
+      st.idx += 1;
+      st.taskOpen = false;
+      st.msg = '';
+      playSFX('chime');
+      persist();
+      render();
+    }
+    function wrongTask(topic, st) {
+      playSFX('error');
+      if (freezeGateError(st.freeze)) {
+        st.msg = '❄ 提示小任務連續錯誤 3 次，暫時凍結 2 分鐘。請勿直接隨意猜測答案——先計算，再作答。';
+      } else {
+        st.msg = '不對，再想想。' + freezeGateWarn(st.freeze);
+      }
+      persist();
+      render();
+    }
+    function validateTask(task) {
+      if (!task) return false;
+      if (task.type === 'fraction') {
+        var n = Number(host.querySelector('.local-hint-num').value);
+        var d = Number(host.querySelector('.local-hint-den').value);
+        return Number.isInteger(n) && Number.isInteger(d) && n > 0 && d > 0 &&
+          n * task.den === task.num * d;
+      }
+      if (task.type === 'factors') {
+        var vals = Array.prototype.map.call(host.querySelectorAll('.local-hint-factor'), function (inp) {
+          return Number(inp.value);
+        });
+        return vals.length === 3 && vals.every(function (v) {
+          return Number.isInteger(v) && task.factors.indexOf(v) !== -1;
+        }) && new Set(vals).size === 3 && vals[0] + vals[1] + vals[2] === task.sum;
+      }
+      var input = host.querySelector('.local-hint-number');
+      var value = input ? Number(input.value) : NaN;
+      return isFinite(value) && Math.abs(value - Number(task.ans)) <= (Number(task.tolerance) || 0.000001);
+    }
+    function render() {
+      var topic = selectedTopic();
+      root.__localHintSelections[selectionKey] = topic.id;
+      var st = localHintTopicState(root, topic);
+      if (freezeGateExpired(st.freeze)) {
+        st.msg = '❄ 凍結解除，連續錯誤已歸零。先想清楚再作答。';
+        persist();
+      }
+      var total = topic.hints.length;
+      var next = st.idx + 1;
+      var rem = remainingSec(st);
+      var showSelector = opts.showSelector !== false && !opts.forcedTopicId && topics.length > 1;
+      var html = '<section class="local-hints" aria-label="' + escapeHtml(opts.title || '本題提示') + '">' +
+        '<div class="local-hints-head"><span class="local-hints-title">💡 ' +
+          escapeHtml(opts.title || '本題提示') + '</span>' +
+          '<span class="local-hints-rule">提示 1：' +
+          (hintWaitMs() === 0 ? '立即解鎖' : '進入本題 ' + hintWaitLabel() + '後解鎖') +
+          '；提示 2 以後完成小任務；最終提示分段解說</span></div>';
+      if (showSelector) {
+        html += '<div class="local-hint-topics" role="group" aria-label="選擇提示題目">' +
+          topics.map(function (t) {
+            return '<button type="button" class="local-hint-topic' + (t.id === topic.id ? ' active' : '') +
+              '" data-topic="' + escapeHtml(t.id) + '">' + escapeHtml(t.label) + '</button>';
+          }).join('') + '</div>';
+      }
+      html += '<div class="local-hint-current">目前題目：' + escapeHtml(topic.label) + '</div>';
+      for (var i = 0; i < st.idx; i++) {
+        html += '<div class="local-hint-box"><span class="local-hint-label">提示 ' + (i + 1) +
+          (i === total - 1 ? '・分段解說' : '') + '</span>' + topic.hints[i] + '</div>';
+      }
+      if (st.idx < total) {
+        var label;
+        var disabled = false;
+        if (teacherOn()) label = '提示 ' + next + '（教師直接解鎖）';
+        else if (next === 1 && rem > 0) {
+          label = '提示 1（' + fmtRemain(rem) + ' 後解鎖）';
+          disabled = true;
+        } else if (next === 1) label = '提示 1';
+        else label = '提示 ' + next + '（小任務解鎖）';
+        html += '<div class="local-hint-actions"><button type="button" class="local-hint-btn local-hint-next"' +
+          (disabled ? ' disabled' : '') + '>' + label + '</button></div>';
+        if (st.taskOpen && next > 1) html += renderTask(topic, st, next);
+      } else {
+        html += '<div class="local-hint-actions"><button type="button" class="local-hint-btn" disabled>提示已全部顯示</button></div>';
+      }
+      html += '</section>';
+      host.innerHTML = html;
+
+      host.querySelectorAll('.local-hint-topic').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var nextTopic = topicById(btn.getAttribute('data-topic'));
+          if (!nextTopic) return;
+          root.__localHintSelections[selectionKey] = nextTopic.id;
+          localHintTopicState(root, nextTopic); // 第一次進入該題才起算
+          playSFX('click');
+          persist();
+          render();
+        });
+      });
+      var nextBtn = host.querySelector('.local-hint-next');
+      if (nextBtn) nextBtn.addEventListener('click', function () {
+        var currentTopic = selectedTopic();
+        var currentState = localHintTopicState(root, currentTopic);
+        if (teacherOn() || (currentState.idx === 0 && remainingSec(currentState) <= 0)) {
+          unlockNext(currentTopic, currentState);
+          return;
+        }
+        if (currentState.idx >= 1) {
+          currentState.taskOpen = true;
+          currentState.msg = '';
+          playSFX('click');
+          persist();
+          render();
+          var firstInput = host.querySelector('.local-hint-task input');
+          if (firstInput) firstInput.focus();
+        }
+      });
+      host.querySelectorAll('.local-hint-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var currentTopic = selectedTopic();
+          var currentState = localHintTopicState(root, currentTopic);
+          if (freezeGateFrozen(currentState.freeze)) return;
+          var task = taskFor(currentTopic, currentState.idx + 1);
+          if (task && Number(btn.getAttribute('data-oi')) === task.ans) {
+            unlockNext(currentTopic, currentState);
+          } else {
+            wrongTask(currentTopic, currentState);
+          }
+        });
+      });
+      var submitBtn = host.querySelector('.local-hint-submit');
+      if (submitBtn) {
+        var submit = function () {
+          var currentTopic = selectedTopic();
+          var currentState = localHintTopicState(root, currentTopic);
+          if (freezeGateFrozen(currentState.freeze)) return;
+          var task = taskFor(currentTopic, currentState.idx + 1);
+          if (validateTask(task)) unlockNext(currentTopic, currentState);
+          else wrongTask(currentTopic, currentState);
+        };
+        submitBtn.addEventListener('click', submit);
+        host.querySelectorAll('.local-hint-task input').forEach(function (inp) {
+          inp.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') { e.preventDefault(); submit(); }
+          });
+        });
+      }
+      var teacherBtn = host.querySelector('.local-hint-teacher');
+      if (teacherBtn) teacherBtn.addEventListener('click', function () {
+        if (!teacherOn()) return;
+        unlockNext(selectedTopic(), localHintTopicState(root, selectedTopic()));
+      });
+      freezeGateBind(host, st.freeze, {
+        onExpire: function () {
+          st.msg = '❄ 凍結解除，連續錯誤已歸零。先想清楚再作答。';
+          persist();
+          render();
+        },
+        onTeacher: function () {
+          st.msg = '👩‍🏫 教師已解除凍結，連續錯誤歸零。';
+          persist();
+          render();
+        }
+      });
+    }
+    render();
+    persist();
+    var lastRemain = remainingSec(localHintTopicState(root, selectedTopic()));
+    var lastWait = hintWaitMs();
+    host._localHintTimer = setInterval(function () {
+      if (!document.contains(host)) {
+        clearInterval(host._localHintTimer);
+        host._localHintTimer = null;
+        return;
+      }
+      var topic = selectedTopic();
+      var st = localHintTopicState(root, topic);
+      if (st.idx !== 0) return;
+      var rem = remainingSec(st);
+      var wait = hintWaitMs();
+      if (wait !== lastWait) {
+        lastWait = wait;
+        lastRemain = rem;
+        render();
+        return;
+      }
+      if (rem !== lastRemain) {
+        lastRemain = rem;
+        var btn = host.querySelector('.local-hint-next');
+        if (btn && !teacherOn()) {
+          btn.disabled = rem > 0;
+          btn.textContent = rem > 0 ? '提示 1（' + fmtRemain(rem) + ' 後解鎖）' : '提示 1';
+        }
+      }
+    }, 250);
+    return { render: render, stateRoot: root };
+  }
+  global.LocalHints = {
+    mount: mountLocalHints,
+    waitMs: hintWaitMs,
+    waitLabel: hintWaitLabel,
+    topicState: localHintTopicState
+  };
+  // 第 6、7 關操作時會重繪整個謎題區；保留提示面板節點，避免倒數與
+  // 小任務輸入被重繪清掉。教師模式切換時只重繪面板本身。
+  function attachPreservedLocalHints(placeholder, existing, opts) {
+    if (!placeholder) return null;
+    var teacher = typeof opts.teacherMode === 'function' ? !!opts.teacherMode() : !!opts.teacherMode;
+    if (existing && existing._localHintApi) {
+      placeholder.replaceWith(existing);
+      if (existing.dataset.teacherMode !== String(teacher)) {
+        existing.dataset.teacherMode = String(teacher);
+        existing._localHintApi.render();
+      }
+      return existing._localHintApi;
+    }
+    placeholder.dataset.teacherMode = String(teacher);
+    placeholder._localHintApi = mountLocalHints(placeholder, opts);
+    return placeholder._localHintApi;
+  }
+
+  // =========================================================================
   // =========================================================================
   // STAGE 1: 【層峰雪謎】 Two-Layer Puzzle (Number-Line Frost Steles -> Alpine Astrolabe -> WISH + Ceremony)
   // =========================================================================
@@ -9806,7 +10326,8 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
       eqSolved: {},
       wheelOffset: 0,
       letters: ['A', 'A', 'A', 'A'],
-      ceremonyShown: false
+      ceremonyShown: false,
+      s1ReturnNotice: ''
     });
     var ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
     if (typeof st.teacherMode !== 'boolean') st.teacherMode = false;
@@ -9814,11 +10335,111 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     function steleDone(stele) {
       return !!st.defrosted[stele.id] && (!stele.equation || !!st.eqSolved[stele.id]);
     }
+    // 圖騰是否正確：除霜位置正確才算；位置錯誤一樣取得圖騰，但會是錯誤圖騰，
+    // 合併出的星盤密碼自然錯誤（密碼提交時再提示退回石碑一檢視）。
+    function totemCorrect(stele) {
+      var rev = st.defrosted[stele.id];
+      if (!rev) return false;
+      if (typeof rev.correct === 'boolean') return rev.correct;
+      return Math.abs(rev.value - stele.targetCoord) < 0.05;
+    }
+    function allTotemsCorrect() {
+      return main.steles.every(function (stele) { return totemCorrect(stele); });
+    }
+    function clearS1ReturnTimer() {
+      if (st.s1ReturnTimer) { clearTimeout(st.s1ReturnTimer); st.s1ReturnTimer = null; }
+    }
+    function returnToStele1() {
+      clearS1ReturnTimer();
+      st.s1ReturnNotice = '⚠ 星盤密碼錯誤：至少一枚圖騰取得錯誤，合併出的密碼不正確，已退回石碑一。' +
+        '請逐座重新檢視答案、原點「0」位置與木杖 ★ 方向，重新對齊除霜取得圖騰後，再回星盤合併密碼。';
+      st.s1Page = 0;
+      playSFX('whoosh');
+      updateOverlays();
+      var notice = container.querySelector('#s1-return-notice');
+      if (notice && notice.scrollIntoView) notice.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
     // 四座石碑一題一頁：預設停在第一道未完成的題目，四題全完成則進星盤頁
     if (typeof st.s1Page !== 'number') {
       st.s1Page = main.steles.findIndex(function (s) { return !steleDone(s); });
       if (st.s1Page < 0) st.s1Page = 4;
     }
+    if (!st.__localHints && state && state.puzzleData && state.puzzleData.localHints) {
+      st.__localHints = state.puzzleData.localHints;
+    }
+    if (!st.__localHintSelections && state && state.puzzleData && state.puzzleData.localHintSelections) {
+      st.__localHintSelections = state.puzzleData.localHintSelections;
+    }
+    function persistS1Hints() {
+      if (callbacks && typeof callbacks.onStateChange === 'function') {
+        callbacks.onStateChange({
+          localHints: st.__localHints || {},
+          localHintSelections: st.__localHintSelections || {}
+        });
+      }
+    }
+    var S1_HINT_TOPICS = [
+      {
+        id: 'stele-1', label: '石碑 1・五峰聖火碑',
+        hints: [
+          '先把五根界柱看成等距排列，設聖火基座到 B 柱的距離為 x，再用相鄰界柱相距 1.5 里表示基座到 A、E 的距離。',
+          '基座在 B、C 之間。由題意列式：基座到 A 的距離＋基座到 B 的距離＝基座到 E 的距離，也就是 (1.5＋x)＋x＝4.5－x。',
+          '<ol><li>解 (1.5＋x)＋x＝4.5－x，得 3x＝3，所以 x＝1。</li><li>基座在 B 柱往右 1 里，也就是往右 2 小格；把木杖「0」對齊該處。</li><li>依題目讓 ★ 朝西（左）除霜，取得 ❄ 霜晶。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：數線上 -1 到 0.5 的距離是多少？', opts: ['0.5', '1', '1.5', '2'], ans: 2 },
+          3: { type: 'choice', q: '守門小任務：若 3x＝3，則 x＝？', opts: ['0', '1', '3', '9'], ans: 1 }
+        }
+      },
+      {
+        id: 'stele-2', label: '石碑 2・冰鏡倒影碑',
+        hints: [
+          '先想一個比 -2 更小的負數，例如 -4；它的倒數是多少？倒數的絕對值和原數相比變大還是變小？',
+          '當 p＜-2 時，倒數 q 滿足 -1/2＜q＜0，所以倒影離基準點 0 很近；A(-2) 與 B(2) 的正中央就是基準點。',
+          '<ol><li>A(-2)、B(2) 的中點是 0，先把木杖「0」對齊兩站正中央。</li><li>旅人在 A 更西側時，倒影落在 -1/2 與 0 之間，離基準點較近。</li><li>依題目讓 ★ 朝東（右）除霜，取得 ⛰ 雪峰。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：-4 的倒數是？', opts: ['4', '-4', '1/4', '-1/4'], ans: 3 },
+          3: { type: 'choice', q: '守門小任務：-2 與 2 的中點是？', opts: ['-2', '0', '2', '4'], ans: 1 }
+        }
+      },
+      {
+        id: 'stele-3', label: '石碑 3・暴雪殘圖碑',
+        hints: [
+          'P(a＋b) 在 A(a) 左邊，表示加上 b 後變小，所以先判斷 b 的正負；再用 P 到 A 的距離求 b。',
+          'P 到 A 距 1 且 P 在左邊，所以 b＝-1。A(a) 到 B(b) 距 2 且 A 在 B 左邊，可列 b－a＝2。',
+          '<ol><li>由 P(a＋b) 在 A(a) 左側 1 單位，得 b＝-1。</li><li>由 A、B 相距 2 且 A 在左，得 -1－a＝2，所以 a＝-3；基準點 0 在 B 右側 2 格。</li><li>b－a＝2＞0，藏寶點在東側；木杖「0」對齊基準點、★ 朝東除霜，取得 🧭 羅盤。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：若 a＋b 在 a 的左邊，b 的正負是？', opts: ['正數', '負數', '0', '無法判斷'], ans: 1 },
+          3: { type: 'choice', q: '守門小任務：若 -1－a＝2，則 a＝？', opts: ['1', '-1', '3', '-3'], ans: 3 }
+        }
+      },
+      {
+        id: 'stele-4', label: '石碑 4・雙塔回聲碑',
+        hints: [
+          '與兩塔等距的回聲點，就是 M(-3.5) 與 N(1.5) 的中點；中點座標可用兩座標的平均求得。',
+          '先算 (-3.5＋1.5)÷2，再判斷結果是正數還是負數，決定木杖 ★ 朝東或朝西。',
+          '<ol><li>K＝(-3.5＋1.5)÷2＝-1。</li><li>K＜0，落在負海拔區；基準點 0 仍在 N 左側 3 小格。</li><li>把木杖「0」對齊基準點，依題目讓 ★ 朝西（左）除霜，取得 ✦ 極星。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：-2 與 4 的中點是？', opts: ['-1', '1', '2', '3'], ans: 1 },
+          3: { type: 'choice', q: '守門小任務：|-3.5-(-1.5)|＝？', opts: ['1', '2', '3', '5'], ans: 1 }
+        }
+      },
+      {
+        id: 'astrolabe', label: '第二層・阿爾卑斯星盤',
+        hints: [
+          '星盤偏移直接使用第 3 碑還原出的 a 值；先確認 a 的正負，再決定順時針或逆時針。',
+          '第 3 碑 a＝-3，負數代表逆時針；把內環逆時針轉 3 格，偏移顯示應為 -3。',
+          '<ol><li>將星盤偏移調成 -3（逆時針 3 格）。</li><li>依石碑 1→4 的符號順序 ❄、⛰、🧭、✦，讀取各自對準的內環字母。</li><li>依序得到 W、I、S、H，撥成 WISH 後開啟少女峰之箱。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：偏移 -3 代表往哪個方向轉 3 格？', opts: ['順時針', '逆時針', '不轉', '先順後逆'], ans: 1 },
+          3: { type: 'choice', q: '守門小任務：若目前偏移是 -1，要到 -3 還要按幾次逆時針？', opts: ['1 次', '2 次', '3 次', '4 次'], ans: 1 }
+        }
+      }
+    ];
 
     function getSnapPositions(stele) {
       var snaps = [];
@@ -9862,6 +10483,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
           '<span class="s1-v1-badge">第一層機關｜數線定位與冰晶除霜</span>' +
           '<span class="s1-v1-sub-badge">無座標劇透・請親自推算原點與方向</span>' +
         '</div>' +
+        '<div id="s1-return-notice" class="feedback-banner error hidden" role="alert" style="margin:8px 0;"></div>' +
         '<h3 style="margin:6px 0 6px;">❄️ ' + escapeHtml(main.title) + '</h3>' +
         '<p style="margin:0 0 12px;font-size:0.93rem;line-height:1.55;">' + escapeHtml(main.instructions) + '</p>' +
         '<div class="alpine-staff-dock">' +
@@ -9981,6 +10603,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
           '</div>' +
         '</div>' +
       '</div>' +
+      '<div id="s1-local-hints"></div>' +
     '</div>';
 
     container.innerHTML = html;
@@ -10057,6 +10680,11 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     }
 
     function updateOverlays() {
+      var noticeEl = container.querySelector('#s1-return-notice');
+      if (noticeEl) {
+        noticeEl.textContent = st.s1ReturnNotice || '';
+        noticeEl.classList.toggle('hidden', !st.s1ReturnNotice);
+      }
       var staffEl = container.querySelector('#s1-draggable-staff');
       var dirEl = container.querySelector('#s1-staff-dir');
       if (staffEl) {
@@ -10162,6 +10790,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
       next.textContent = (page === 3 ? '完成四碑・進入星盤 →' : '下一題 →');
       if (hint) {
         if (page === 4) {
+          st.s1ReturnNotice = '';
           hint.textContent = '四座石碑已完成，校準星盤讀取字母開啟少女峰之箱；也可回到任一題複習。';
         } else if (steleDone(main.steles[page])) {
           hint.textContent = '✔ 本題完成，可進入下一題。';
@@ -10184,11 +10813,26 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
       dots.innerHTML = dotsHtml;
       dots.querySelectorAll('.s1-page-dot').forEach(function (btn) {
         btn.addEventListener('click', function () {
+          clearS1ReturnTimer();
           st.s1Page = Number(btn.getAttribute('data-page'));
           playSFX('click');
           updateOverlays();
         });
       });
+      var hintHost = container.querySelector('#s1-local-hints');
+      var hintKey = page + ':' + (st.teacherMode ? 'teacher' : 'student');
+      if (hintHost && hintHost.dataset.hintKey !== hintKey) {
+        hintHost.dataset.hintKey = hintKey;
+        mountLocalHints(hintHost, {
+          title: '本題提示',
+          topics: S1_HINT_TOPICS,
+          forcedTopicId: S1_HINT_TOPICS[page].id,
+          stateRoot: st,
+          selectionKey: 'stage1',
+          teacherMode: function () { return !!st.teacherMode; },
+          onPersist: persistS1Hints
+        });
+      }
     }
 
     function snapSteleToClientX(stele, trackEl, clientX, emitSound) {
@@ -10245,9 +10889,11 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
 
     // 一題一頁：上一題／下一題
     container.querySelector('#s1-page-prev').addEventListener('click', function () {
+      clearS1ReturnTimer();
       if (st.s1Page > 0) { st.s1Page--; playSFX('click'); updateOverlays(); }
     });
     container.querySelector('#s1-page-next').addEventListener('click', function () {
+      clearS1ReturnTimer();
       if (st.s1Page < 4 && (st.teacherMode || steleDone(main.steles[st.s1Page]))) {
         st.s1Page++; playSFX('click'); updateOverlays();
       }
@@ -10290,17 +10936,36 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         var aligned = st.placedOnStele[sid];
         if (!stele || aligned === undefined) return;
         var starCoord = st.rotated ? aligned + 1.5 : aligned - 1.5;
-        var hit = findClosestFrostNode(stele, starCoord, 0.22);
         var fb = container.querySelector('.s1-v1-feedback[data-stele="' + sid + '"]');
-        if (!hit) {
+        if (starCoord < stele.min - 0.05 || starCoord > stele.max + 0.05) {
           playSFX('error');
           if (fb) {
             fb.className = 's1-v1-feedback';
-            fb.textContent = '冰晶照亮了空無一物的岩面……請重新確認原點「0」位置與木杖方向！';
+            fb.textContent = '木杖「★」已超出石碑範圍，冰晶照不到岩面。請調整對齊位置或旋轉木杖 180° 後再除霜。';
           }
           return;
         }
-        st.defrosted[sid] = { value: hit.value, symbol: hit.symbol, name: hit.name };
+        // 木杖對齊任一位置都可除霜取得圖騰：位置正確得到正確圖騰；
+        // 位置錯誤（原點或方向判斷有誤）一樣取得圖騰，但會是錯誤圖騰，
+        // 之後在星盤合併出的密碼就會錯誤，屆時再提示退回石碑一檢視。
+        var hit = findClosestFrostNode(stele, starCoord, 0.22);
+        var node = hit;
+        if (!node) {
+          var wrongNodes = (stele.frostNodes || []).filter(function (n) {
+            return Math.abs(n.value - stele.targetCoord) >= 0.05;
+          });
+          wrongNodes.sort(function (a, b) {
+            return Math.abs(a.value - starCoord) - Math.abs(b.value - starCoord);
+          });
+          node = wrongNodes[0];
+        }
+        if (!node) return;
+        st.defrosted[sid] = {
+          value: hit ? hit.value : starCoord,
+          symbol: node.symbol,
+          name: node.name,
+          correct: !!hit && Math.abs(hit.value - stele.targetCoord) < 0.05
+        };
         playSFX('frost');
         updateOverlays();
       });
@@ -10467,15 +11132,38 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     container.querySelector('#s1-submit-btn').addEventListener('click', function () {
       var code = st.letters.join('').toUpperCase();
       var fb = container.querySelector('#s1-feedback');
-      if (code === main.answer) {
+      clearS1ReturnTimer();
+      if (code === main.answer && allTotemsCorrect()) {
+        st.s1ReturnNotice = '';
         setFeedback(fb, 'success', '✅ 少女峰之箱已開啟！密碼正確：<strong>WISH</strong>');
         showStage1VictoryDeclaration(function () {
           triggerMainSolved(1, callbacks);
         });
+        return;
+      }
+      playSFX('error');
+      shakeElement(container.querySelector('.wish-lock-row'));
+      if (!allTotemsCorrect()) {
+        // 圖騰錯誤（或尚未取得）時合併密碼必然錯誤：明確提示並退回石碑一重新檢視，
+        // 不讓學生在星盤前逐字亂猜密碼。
+        setFeedback(fb, 'error',
+          '❌ 密碼錯誤，少女峰之箱沒有開啟。星盤上的圖騰至少有一枚取得錯誤，合併出的密碼自然不對。' +
+          '請退回<strong>石碑一</strong>，逐座重新檢視答案、原點「0」位置與木杖 ★ 方向，重新除霜取得圖騰後，再回星盤合併密碼。' +
+          '<br><button type="button" id="s1-return-stele1-btn" class="btn btn-sm btn-primary" style="margin-top:8px;">↩ 退回石碑一重新檢視</button>' +
+          '<span style="margin-left:8px;font-size:0.88rem;">（3 秒後自動退回）</span>');
+        var returnBtn = container.querySelector('#s1-return-stele1-btn');
+        if (returnBtn) returnBtn.addEventListener('click', returnToStele1);
+        st.s1ReturnTimer = setTimeout(function () {
+          if (st.s1Page === 4 && container.isConnected) returnToStele1();
+        }, 3000);
+      } else if (st.wheelOffset !== wheelCfg.targetOffset) {
+        setFeedback(fb, 'error',
+          '❌ 密碼「' + escapeHtml(code || '空白') + '」不正確。四枚圖騰都已取得，但星盤校準偏移不對：' +
+          '請用第 3 碑還原出的 a 值重新校準內環（正數順時針、負數逆時針），再依序讀取圖騰對準的字母。');
       } else {
-        playSFX('error');
-        shakeElement(container.querySelector('.wish-lock-row'));
-        setFeedback(fb, 'error', '❌ 密碼「' + escapeHtml(code || '空白') + '」不正確，請檢查第一層數線除霜符號與第二層星盤校準偏移！');
+        setFeedback(fb, 'error',
+          '❌ 密碼「' + escapeHtml(code || '空白') + '」不正確。圖騰與星盤校準都正確，' +
+          '請依石碑 1 → 4 的順序，重新讀取每個符號對準的內環字母，再撥動密碼。');
       }
     });
 
@@ -10511,6 +11199,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         pillarTaskMsg: {},
         scrollOrder: ['p3', 'p1', 'p4', 'p2'],
         scoreSlots: [null, null, null, null],
+        scoreFreeze: { wrong: 0, until: 0 },
         act3Solved: !!(state && state.mainSolved)
       };
       PYRAMIDS.forEach(function (p) {
@@ -10543,6 +11232,25 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
 
     var teacherMode = !!(st.teacherMode && teacherSessionAuthed());
     st.teacherMode = teacherMode;
+    st.scoreFreeze = freezeGateNorm(st.scoreFreeze);
+    if (!st.__localHints || typeof st.__localHints !== 'object') {
+      st.__localHints = {};
+      PILLARS.forEach(function (pillar) {
+        var oldStage = Number(st.pillarHintStage[pillar.id]) || 0;
+        if (oldStage > 0 || st.pillarTaskDone[pillar.id]) {
+          st.__localHints['pillar-' + pillar.id] = {
+            startedAt: Date.now() - hintWaitMs(),
+            idx: (oldStage === 2 || st.pillarTaskDone[pillar.id]) ? 3 : 1,
+            taskOpen: oldStage === 3,
+            msg: st.pillarTaskMsg[pillar.id] || '',
+            freeze: { wrong: 0, until: 0 }
+          };
+        }
+      });
+    }
+    if (!st.__localHintSelections || typeof st.__localHintSelections !== 'object') {
+      st.__localHintSelections = {};
+    }
 
     function persist() {
       if (callbacks && typeof callbacks.onStateChange === 'function') {
@@ -10615,23 +11323,6 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
 
     function isAct1Done() { return PYRAMIDS.filter(function (p) { return !p.isBonus; }).every(function (p) { return !!st.pyrSolved[p.id]; }); }
     function isAct2Done() { return PILLARS.every(function (p) { return !!st.pillarSolved[p.id]; }); }
-
-    function getHintRemSec() {
-      if (callbacks && typeof callbacks.getHintRemainingSec === 'function') {
-        return callbacks.getHintRemainingSec();
-      }
-      return 0;
-    }
-    function fmtMMSS(sec) {
-      var m = String(Math.floor(sec / 60)); if (m.length < 2) m = '0' + m;
-      var sc = String(sec % 60); if (sc.length < 2) sc = '0' + sc;
-      return m + ':' + sc;
-    }
-    function pillarHintLabel(stage, rem) {
-      if (stage === 1) return '🔍 最終提示：完整計算';
-      if (stage === 2 || stage === 3) return '↩ 回到初步提示';
-      return rem > 0 ? ('🔒 計算思路（初步提示）（' + fmtMMSS(rem) + '）') : '📐 計算思路（初步提示）';
-    }
 
     function showEgToast(msg, isErr) {
       var fb = container.querySelector('#eg-live-toast');
@@ -10759,6 +11450,105 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
       p4: { kind: 'frac', q: '計算 [3/4 − (1/2 − 1/8)] ÷ 5/16 + 2/5', num: 8, den: 5 }
     };
 
+    var EG_PYRAMID_TASKS = {
+      'pyr-1': {
+        2: { type: 'choice', q: '守門小任務：下列哪個數是 20 的因數？', opts: ['3', '5', '6', '9'], ans: 1 },
+        3: { type: 'choice', q: '守門小任務：72 可以被下列哪個數整除？', opts: ['5', '7', '9', '10'], ans: 2 }
+      },
+      'pyr-2': {
+        2: { type: 'choice', q: '守門小任務：下列哪個數是 36 的因數？', opts: ['8', '9', '5', '7'], ans: 1 },
+        3: { type: 'choice', q: '守門小任務：32 的因數不包含下列哪個數？', opts: ['2', '4', '8', '6'], ans: 3 }
+      },
+      'pyr-3': {
+        2: { type: 'choice', q: '守門小任務：56 可以被下列哪個數整除？', opts: ['5', '7', '8', '9'], ans: 1 },
+        3: { type: 'choice', q: '守門小任務：16、40、45 的最大公因數是？', opts: ['1', '2', '4', '5'], ans: 0 }
+      },
+      'pyr-4': {
+        2: { type: 'choice', q: '守門小任務：75 可以被下列哪個數整除？', opts: ['4', '5', '8', '9'], ans: 1 },
+        3: { type: 'choice', q: '守門小任務：72 可以被下列哪個數整除？', opts: ['5', '7', '8', '10'], ans: 2 }
+      }
+    };
+    function egPyramidPositionLabels(pyr) {
+      return pyr.rows === 4
+        ? ['頂點', '第二層左', '第二層右', '第三層左', '第三層中', '第三層右', '底層左', '底層中左', '底層中右', '底層右']
+        : ['頂點', '上層左', '上層右', '底層左', '底層中', '底層右'];
+    }
+    var EG_PILLAR_HINT2 = {
+      p1: '先拿走 1/3：7/12－1/3＝1/4；還需要兩塊不同石板，所以把 1/4 用裂項拆成 1/5＋1/20，或改用分母 12 的因數拆分子。',
+      p2: '先拿走 1/2：7/10－1/2＝1/5；還需要兩塊不同石板，所以把 1/5 用裂項拆成 1/6＋1/30。',
+      p3: '先拿走 1/2＋1/4＝15/20；再算 19/20－15/20，差額本身就是第三塊單位分數石板。',
+      p4: '先拿走 1/2＋1/3＝10/12；再算 13/12－10/12，差額本身就是第三塊單位分數石板。'
+    };
+    var EG_PILLAR_TASK3 = {
+      p1: { type: 'choice', q: '守門小任務：1/4 用裂項公式可拆成？', opts: ['1/5＋1/20', '1/3＋1/12', '1/6＋1/12', '1/8＋1/8'], ans: 0 },
+      p2: { type: 'choice', q: '守門小任務：1/5 用裂項公式可拆成？', opts: ['1/6＋1/30', '1/4＋1/20', '1/10＋1/10', '1/3＋1/15'], ans: 0 },
+      p3: { type: 'choice', q: '守門小任務：19/20－15/20 化簡後是？', opts: ['1/5', '1/4', '4/5', '1/20'], ans: 0 },
+      p4: { type: 'choice', q: '守門小任務：13/12－10/12 化簡後是？', opts: ['1/4', '1/3', '3/4', '1/12'], ans: 0 }
+    };
+    var EG_HINT_TOPICS = PYRAMIDS.map(function (pyr) {
+      var labels = egPyramidPositionLabels(pyr);
+      return {
+        id: 'pyramid-' + pyr.id,
+        label: pyr.name,
+        hints: [
+          '先找「只有少數三角形能被它整除」的稀有數字，把它固定在唯一可能的位置；再逐一檢查與它相鄰的三角形。',
+          pyr.hint,
+          '<ol><li>依稀有因數先固定關鍵位置，再用每個三角形的三個頂點乘積逐一驗算。</li><li>一組正確放法（由上而下、由左而右）：' +
+            pyr.sample.map(function (value, idx) { return labels[idx] + '＝' + value; }).join('、') +
+            '。</li><li>放好後檢查每個三角形：三個頂點數字的乘積都應等於三角形中央的目標數。</li></ol>'
+        ],
+        tasks: EG_PYRAMID_TASKS[pyr.id]
+      };
+    }).concat(PILLARS.map(function (pillar) {
+      return {
+        id: 'pillar-' + pillar.id,
+        label: pillar.name,
+        hints: [
+          pillar.calcHintPrelim,
+          EG_PILLAR_HINT2[pillar.id],
+          '<ol><li>先確認目標分數與三塊石板必須互不相同。</li><li>' + pillar.calcHint + '</li><li>依算出的三個單位分數，數石板下方的直槓與拱門，選出對應圖案嵌入凹槽。</li></ol>'
+        ],
+        tasks: {
+          2: Object.assign({ type: EG_TASKS[pillar.id].kind }, EG_TASKS[pillar.id]),
+          3: EG_PILLAR_TASK3[pillar.id]
+        }
+      };
+    })).concat([{
+      id: 'act3-score',
+      label: '第三幕・聖殿大樂譜合奏',
+      hints: [
+        '先找超過 1 的分數，它一定排最後；其餘分數再比較與 1 的差距或通分比較。',
+        '7/12 與 7/10 同分子，分母較大的 7/12 較小；19/20 很接近 1，但仍小於 1；13/12 大於 1。',
+        '<ol><li>同分子比較：7/12＜7/10。</li><li>7/10＝14/20，19/20 較大，所以 7/10＜19/20。</li><li>13/12＞1，排最後。正確升冪順序是 7/12＜7/10＜19/20＜13/12，依序放入四個拱門再校準。</li></ol>'
+      ],
+      tasks: {
+        2: { type: 'choice', q: '守門小任務：7/12 與 7/10 哪一個較小？', opts: ['7/12', '7/10', '一樣大', '無法比較'], ans: 0 },
+        3: { type: 'choice', q: '守門小任務：下列哪個分數大於 1？', opts: ['19/20', '7/10', '13/12', '7/12'], ans: 2 }
+      }
+    }]);
+    function currentEgHintTopicId() {
+      if (st.activeAct === 1) return 'pyramid-' + st.activePyrId;
+      if (st.activeAct === 2) return 'pillar-' + st.activePillarId;
+      return 'act3-score';
+    }
+    function mountEgHints() {
+      var host = container.querySelector('#eg-local-hints');
+      if (!host) return;
+      var topicId = currentEgHintTopicId();
+      var key = topicId + ':' + (teacherMode ? 'teacher' : 'student');
+      if (host.dataset.hintKey === key) return;
+      host.dataset.hintKey = key;
+      mountLocalHints(host, {
+        title: '本幕／本題提示',
+        topics: EG_HINT_TOPICS,
+        forcedTopicId: topicId,
+        stateRoot: st,
+        selectionKey: 'stage2',
+        teacherMode: function () { return teacherMode; },
+        onPersist: function () { persist(); }
+      });
+    }
+
     function egSceneWall() {
       var g = '<defs>' +
         '<linearGradient id="egWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a2c10" stop-opacity="0.55"/><stop offset="1" stop-color="#241407" stop-opacity="0.72"/></linearGradient>' +
@@ -10877,7 +11667,6 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     function render() {
       var a1Done = isAct1Done();
       var a2Done = isAct2Done();
-      var remHint = teacherMode ? 0 : getHintRemSec();
       var mainSolvedCount = PYRAMIDS.filter(function (p) { return !p.isBonus && st.pyrSolved[p.id]; }).length;
       var pillarSolvedCount = PILLARS.filter(function (p) { return st.pillarSolved[p.id]; }).length;
 
@@ -10908,6 +11697,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
           '</div>' +
           '<div id="eg-live-toast" class="feedback-banner hidden"></div>' +
           '<div id="eg-body"></div>' +
+          '<div id="eg-local-hints"></div>' +
         '</div>';
 
       var guideBtn = container.querySelector('#eg-open-guide');
@@ -11021,7 +11811,6 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
                 '<div class="eg-btn-row">' +
                   '<button type="button" id="eg-pyr-undo" class="btn btn-sm btn-ghost">↩ 復原一步</button>' +
                   '<button type="button" id="eg-pyr-clear" class="btn btn-sm btn-ghost">🧹 清空本塔</button>' +
-                  '<button type="button" id="eg-pyr-hint" class="btn btn-sm btn-ghost">' + (remHint > 0 ? '🔒 因數線索（' + fmtMMSS(remHint) + '）' : '💡 因數線索') + '</button>' +
                   (a1Done ? '<button type="button" id="eg-go-act2" class="btn btn-sm btn-brass">前往第二幕 →</button>' : '') +
                 '</div>' +
               '</div>' +
@@ -11107,11 +11896,6 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
           st.selectedDiscIdx = null;
           playSFX('click'); persist(); render();
         });
-        body.querySelector('#eg-pyr-hint').addEventListener('click', function () {
-          var rem = getHintRemSec();
-          if (rem > 0) { playSFX('error'); showEgToast('提示冷卻中！請先與隊友討論推理，尚須等待 ' + fmtMMSS(rem) + '。', true); return; }
-          showEgToast('💡 ' + pyr.hint, false);
-        });
         var goA2 = body.querySelector('#eg-go-act2');
         if (goA2) goA2.addEventListener('click', function () { st.activeAct = 2; persist(); render(); });
         body.querySelectorAll('.eg-tablet-item.unlocked').forEach(function (el) {
@@ -11137,8 +11921,6 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         st.activePillarId = p.id;
         var slots = st.pillarSlots[p.id];
         var solved = !!st.pillarSolved[p.id];
-        var hintStage = st.pillarHintStage[p.id] || 0;
-        var task = EG_TASKS[p.id];
         var roman = ['I', 'II', 'III', 'IV'];
 
         var dotsHTML = PILLARS.map(function (pp, i) {
@@ -11167,28 +11949,6 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         if (solved) statusHTML = '<div class="eg-pillar-status ok">✔</div>';
         else if (slots.every(Boolean)) statusHTML = '<div class="eg-pillar-status over">✘</div>';
 
-        var hintHTML = '';
-        if (hintStage === 1) {
-          hintHTML = escapeHtml(p.calcHintPrelim);
-        } else if (hintStage === 3 && task) {
-          var inputsHTML = task.kind === 'factors'
-            ? '<input type="number" inputmode="numeric" id="eg-task-a" aria-label="因數一"><span>+</span>' +
-              '<input type="number" inputmode="numeric" id="eg-task-b" aria-label="因數二"><span>+</span>' +
-              '<input type="number" inputmode="numeric" id="eg-task-c" aria-label="因數三"><span>= 25</span>'
-            : '<span class="eg-task-frac"><input type="number" inputmode="numeric" id="eg-task-num" aria-label="分子"><span class="bar"></span>' +
-              '<input type="number" inputmode="numeric" id="eg-task-den" aria-label="分母"></span>';
-          hintHTML = '<div class="eg-task-box"><div class="eg-task-q">' + escapeHtml(task.q) + '</div>' +
-            '<div class="eg-task-inputs">' + inputsHTML +
-            '<button type="button" id="eg-task-submit" class="btn btn-sm btn-brass">確認</button></div>' +
-            (st.pillarTaskMsg[p.id] ? '<div class="eg-task-msg err">' + escapeHtml(st.pillarTaskMsg[p.id]) + '</div>' : '') +
-            '</div>';
-        } else if (hintStage === 2) {
-          hintHTML = '<strong>最終提示：</strong><br>' + p.calcHint;
-        }
-        if (hintStage > 0) {
-          hintHTML += '<div class="eg-hint-note-foot"><button type="button" class="eg-hint-collapse">收合提示</button></div>';
-        }
-
         var isLast = activeIdx === PILLARS.length - 1;
         body.innerHTML =
           '<div class="eg-panel">' +
@@ -11198,10 +11958,8 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
             '<div class="eg-slots-row center">' + slotsHTML + '</div>' +
             statusHTML +
             '<div class="eg-palette center">' + palHTML + '</div>' +
-            '<div class="eg-calc-note ' + (hintStage > 0 ? 'open' : '') + '">' + hintHTML + '</div>' +
             '<div class="eg-btn-row" style="justify-content:center;margin-top:10px;">' +
               '<button type="button" id="eg-clr-p" class="btn btn-sm btn-ghost">↩ 清空</button>' +
-              '<button type="button" id="eg-hint-p" class="btn btn-sm btn-ghost" aria-expanded="' + (hintStage > 0 ? 'true' : 'false') + '">' + pillarHintLabel(hintStage, remHint) + '</button>' +
               (solved ? '<button type="button" id="eg-play-p" class="btn btn-sm btn-ghost">▶ 試聽本樂章</button>' : '') +
               (solved && !isLast ? '<button type="button" id="eg-next-pillar" class="btn btn-sm btn-brass">下一座石碑 →</button>' : '') +
               (a2Done ? '<button type="button" id="eg-go-act3" class="btn btn-sm btn-brass">前往第三幕 →</button>' : '') +
@@ -11257,66 +12015,6 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
           st.pillarSolved[p.id] = false;
           playSFX('click'); persist(); render();
         });
-        body.querySelector('#eg-hint-p').addEventListener('click', function () {
-          var stage = st.pillarHintStage[p.id] || 0;
-          if (stage === 0) {
-            var rem = teacherMode ? 0 : getHintRemSec();
-            if (rem > 0) {
-              playSFX('error'); showEgToast('提示冷卻中！尚須等待 ' + fmtMMSS(rem) + ' 才能開啟計算思路（初步提示）。', true); return;
-            }
-            st.pillarHintStage[p.id] = 1;
-          } else if (stage === 1) {
-            // 最終提示需先完成該石碑任務、答對才解鎖完整計算（教師試玩直接解鎖）。
-            st.pillarHintStage[p.id] = (teacherMode || st.pillarTaskDone[p.id]) ? 2 : 3;
-          } else {
-            st.pillarHintStage[p.id] = 1;
-          }
-          st.pillarHintOpen[p.id] = st.pillarHintStage[p.id] > 0;
-          persist(); render();
-        });
-        var collapseBtn = body.querySelector('.eg-hint-collapse');
-        if (collapseBtn) collapseBtn.addEventListener('click', function () {
-          st.pillarHintStage[p.id] = 0;
-          st.pillarHintOpen[p.id] = false;
-          persist(); render();
-        });
-        var taskSubmit = body.querySelector('#eg-task-submit');
-        if (taskSubmit) {
-          var submitTask = function () {
-            var ok = false;
-            if (task.kind === 'factors') {
-              var vals = ['eg-task-a', 'eg-task-b', 'eg-task-c'].map(function (id) {
-                var el = body.querySelector('#' + id);
-                return el ? Number(el.value) : NaN;
-              });
-              var factorSet = [1, 2, 3, 4, 6, 9, 12, 18, 36];
-              ok = vals.every(function (v) { return Number.isInteger(v) && factorSet.indexOf(v) !== -1; }) &&
-                new Set(vals).size === 3 &&
-                vals[0] + vals[1] + vals[2] === 25;
-            } else {
-              var numEl = body.querySelector('#eg-task-num');
-              var denEl = body.querySelector('#eg-task-den');
-              var n = numEl ? Number(numEl.value) : NaN;
-              var d = denEl ? Number(denEl.value) : NaN;
-              ok = Number.isInteger(n) && Number.isInteger(d) && n > 0 && d > 0 && n * task.den === task.num * d;
-            }
-            if (ok) {
-              st.pillarTaskDone[p.id] = true;
-              st.pillarTaskMsg[p.id] = '';
-              st.pillarHintStage[p.id] = 2;
-              st.pillarHintOpen[p.id] = true;
-              playSFX('chime');
-            } else {
-              st.pillarTaskMsg[p.id] = '✘ 再試一次';
-              playSFX('error');
-            }
-            persist(); render();
-          };
-          taskSubmit.addEventListener('click', submitTask);
-          body.querySelectorAll('.eg-task-inputs input').forEach(function (inp) {
-            inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') submitTask(); });
-          });
-        }
         var playBtn = body.querySelector('#eg-play-p');
         if (playBtn) playBtn.addEventListener('click', function () {
           if (global.AudioEngine && typeof global.AudioEngine.playEgyptMovement === 'function') {
@@ -11334,11 +12032,14 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
 
       // ===== ACT 3 =====
       else if (st.activeAct === 3) {
+        var scoreExpired = freezeGateExpired(st.scoreFreeze);
+        if (scoreExpired) persist();
+        var scoreFrozen = freezeGateFrozen(st.scoreFreeze);
         var orderNames = ['第一樂章（最小）', '第二樂章', '第三樂章', '第四樂章（最大）'];
         var archHTML = st.scoreSlots.map(function (pid, idx) {
           if (pid) {
             var p = PILLARS.filter(function (x) { return x.id === pid; })[0];
-            return '<div class="eg-score-slot filled" data-idx="' + idx + '"><small>拱門 ' + (idx + 1) + '</small><div class="eg-score-frac">' + p.targetLabel + '</div><strong>' + p.shortName + '</strong><small>點擊退回</small></div>';
+            return '<div class="eg-score-slot filled" data-idx="' + idx + '" role="button" tabindex="0" aria-label="拱門 ' + (idx + 1) + '：' + p.targetLabel + ' ' + p.shortName + '，點擊退回"><small>拱門 ' + (idx + 1) + '</small><div class="eg-score-frac">' + p.targetLabel + '</div><strong>' + p.shortName + '</strong><small>點擊退回</small></div>';
           }
           return '<div class="eg-score-slot" data-idx="' + idx + '"><small>拱門 ' + (idx + 1) + '</small><div>' + orderNames[idx] + '</div></div>';
         }).join('');
@@ -11346,37 +12047,63 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         var trayHTML = st.scrollOrder.map(function (pid) {
           var p = PILLARS.filter(function (x) { return x.id === pid; })[0];
           var placed = st.scoreSlots.indexOf(pid) !== -1;
-          return '<div class="eg-scroll-card ' + (placed ? 'placed' : '') + '" data-pid="' + pid + '">' +
+          return '<div class="eg-scroll-card ' + (placed ? 'placed' : '') + '" data-pid="' + pid + '" role="button" tabindex="0" aria-label="樂章卡 ' + p.targetLabel + ' ' + p.shortName + '">' +
             '<div class="eg-score-frac">' + p.targetLabel + '</div><strong>' + p.shortName + '</strong><small>' + p.instrument + '</small>' +
             '<button type="button" class="btn btn-sm btn-ghost eg-sc-play" data-mkey="' + p.melodyKey + '">▶ 試聽</button></div>';
         }).join('');
 
         body.innerHTML =
-          '<div class="eg-panel">' +
+          '<div class="eg-panel" style="position:relative;">' +
             '<div class="eg-panel-head"><span>聖殿大樂譜・四樂章升冪拱門（由小到大排列）</span><small>樂章 ① &lt; ② &lt; ③ &lt; ④</small></div>' +
+            '<p style="margin:0 0 10px;font-size:14px;"><b>注意：校準排序連續錯誤 3 次，樂譜機關將暫時凍結 2 分鐘——請勿直接隨意猜測答案，先比較四個分數大小，再校準。</b></p>' +
             '<div class="eg-score-arch">' + archHTML + '</div>' +
             '<div class="eg-scroll-tray">' + trayHTML + '</div>' +
             '<div class="eg-btn-row" style="margin-top:14px;">' +
-              '<button type="button" id="eg-score-clear" class="btn btn-sm btn-ghost">↩ 重新排列</button>' +
-              '<button type="button" id="eg-score-verify" class="btn btn-brass">✨ 校準並奏響《尼羅星夜交響詩》與全景破關大典</button>' +
+              '<button type="button" id="eg-score-clear" class="btn btn-sm btn-ghost"' + (scoreFrozen ? ' disabled' : '') + '>↩ 重新排列</button>' +
+              '<button type="button" id="eg-score-verify" class="btn btn-brass"' + (scoreFrozen ? ' disabled' : '') + '>' +
+                (scoreFrozen ? '❄ 機關凍結中' : '✨ 校準並奏響《尼羅星夜交響詩》與全景破關大典') + '</button>' +
             '</div>' +
+            (scoreFrozen ? freezeGateHtml(st.scoreFreeze, '聖殿大樂譜機關', teacherMode, '請利用這段時間先比較四個分數的大小（同分子看分母、超過 1 的排最後），再重新排列校準。') : '') +
           '</div>';
+        if (scoreExpired) showEgToast('❄ 凍結解除，連續錯誤已歸零。先比較四個分數大小，再校準。', false);
+        freezeGateBind(body, st.scoreFreeze, {
+          onExpire: function () {
+            persist(); render();
+            showEgToast('❄ 凍結解除，連續錯誤已歸零。先比較四個分數大小，再校準。', false);
+          },
+          onTeacher: function () {
+            persist(); render();
+            showEgToast('👩‍🏫 教師已解除凍結，連續錯誤歸零。', false);
+          }
+        });
 
         body.querySelectorAll('.eg-score-slot.filled').forEach(function (el) {
-          el.addEventListener('click', function () {
+          var removeSlot = function () {
+            if (freezeGateFrozen(st.scoreFreeze)) return;
             st.scoreSlots[Number(el.dataset.idx)] = null;
             playSFX('click'); persist(); render();
+          };
+          el.addEventListener('click', removeSlot);
+          el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); removeSlot(); }
           });
         });
         body.querySelectorAll('.eg-scroll-card').forEach(function (el) {
-          el.addEventListener('click', function (e) {
-            if (e.target.closest('.eg-sc-play')) return;
+          var placeCard = function () {
+            if (freezeGateFrozen(st.scoreFreeze)) return;
             var pid = el.dataset.pid;
             if (st.scoreSlots.indexOf(pid) !== -1) return;
             var empty = st.scoreSlots.indexOf(null);
             if (empty === -1) return;
             st.scoreSlots[empty] = pid;
             playSFX('click'); persist(); render();
+          };
+          el.addEventListener('click', function (e) {
+            if (e.target.closest('.eg-sc-play')) return;
+            placeCard();
+          });
+          el.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); placeCard(); }
           });
         });
         body.querySelectorAll('.eg-sc-play').forEach(function (b) {
@@ -11388,9 +12115,11 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
           });
         });
         body.querySelector('#eg-score-clear').addEventListener('click', function () {
+          if (freezeGateFrozen(st.scoreFreeze)) return;
           st.scoreSlots = [null, null, null, null]; playSFX('click'); persist(); render();
         });
         body.querySelector('#eg-score-verify').addEventListener('click', function () {
+          if (freezeGateFrozen(st.scoreFreeze)) return;
           if (st.scoreSlots.some(function (x) { return !x; })) {
             playSFX('error'); showEgToast('請先將四卷樂章全數填入上方四大拱門！', true); return;
           }
@@ -11399,14 +12128,24 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
             return p.targetNum / p.targetDen;
           });
           if (!(vals[0] < vals[1] && vals[1] < vals[2] && vals[2] < vals[3])) {
-            playSFX('error'); showEgToast('排序尚未正確！提示：7/12 與 7/10 同分子誰比較小？哪一個分數超過 1？', true); return;
+            playSFX('error');
+            if (freezeGateError(st.scoreFreeze)) {
+              persist(); render();
+              showEgToast('❄ 聖殿大樂譜機關連續錯誤 3 次，暫時凍結 2 分鐘。請勿直接隨意猜測答案——先比較分數大小，再校準。', true);
+            } else {
+              persist();
+              showEgToast('排序尚未正確！提示：7/12 與 7/10 同分子誰比較小？哪一個分數超過 1？' + freezeGateWarn(st.scoreFreeze), true);
+            }
+            return;
           }
+          freezeGateReset(st.scoreFreeze);
           st.act3Solved = true;
           persist();
           triggerMainSolved(2, callbacks);
           if (global.AppShowPanoramicVictory) global.AppShowPanoramicVictory(2, true);
         });
       }
+      mountEgHints();
     }
 
     render();
@@ -11415,7 +12154,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
   // =========================================================================
   // STAGE 3: 【萬花之境】五道試煉（原生整合，比照第 2 關尼羅聖詠架構）
   // 熔岩初渡（首步預覽）→ 翻轉真相（2718 鏡射圖騰）→ 四塔真門
-  // （側影對稱・鶴紋・17）→ 雪鏡奪寶 → 分身之術；提示 1 兩分鐘後、
+  // （側影對稱・鶴紋・17）→ 雪鏡奪寶 → 分身之術；提示 1 依教師設定等待後、
   // 後續提示完成小任務。關卡故事面板、教師閘門、進度碼、背景音樂
   // Japanese Battle、過關宣言與富士山全景皆由主程式提供，五道試煉
   // 直接渲染在本關版面內（eg-act-stepper 依序呈現），不嵌入整頁。
@@ -11651,7 +12390,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
      是真門，共 17 塊，轉盤密碼 17。左、右視圖互為鏡像，對稱性相同。
      前視圖（同欄取最高）：櫻 2,3,2／松 3,2,2／鶴 3,2,2／龜 2,2,3——
      櫻紋塔前視圖對稱是刻意的誘導假門，看正面影子會被騙。
-     容錯 2 次：選錯第一次警告，第二次選錯直接退回分身之術重玩。
+     容錯 2 次：選錯第一次警告，第二次選錯直接退回第一道試煉「熔岩初渡」重玩，通過後才能回到四塔真門。
      圖面以 3×3 底座格線、每塊積木邊框與層次色差讓人看得出底座九格
      與各格高度。選對真門後出現轉盤鎖，密碼＝真門石塔的積木總數。
      全程文案不出現數學術語，過關後解說才點破。
@@ -11715,7 +12454,10 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
   function levelState(id){
     var t = tab();
     if(!t.states[id]) t.states[id] = freshLevelState(id);
-    return t.states[id];
+    var st = t.states[id];
+    st.hintFreeze = freezeGateNorm(st.hintFreeze);
+    if(typeof st.taskMsg !== "string") st.taskMsg = "";
+    return st;
   }
   function freshLevelState(id){
     if(BOARDS[id]){
@@ -11724,16 +12466,16 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
                orientation: b.clone ? b.lGrid[b.start[1]][b.start[0]] : null,
                history:[],
                axis:null, tapPoint:null, done:false, failed:false, hintIdx:0,
-               startedAt:null, taskOpen:false,
+               startedAt:null, taskOpen:false, taskMsg:"", hintFreeze:{wrong:0,until:0},
                msg:"", msgType:"", trail:null };
     }
     if(id==="flip"){
       return { kind:"flip", dials:[0,0,0,0], done:false, hintIdx:0,
-               startedAt:null, taskOpen:false, msg:"", msgType:"" };
+               startedAt:null, taskOpen:false, taskMsg:"", hintFreeze:{wrong:0,until:0}, msg:"", msgType:"" };
     }
     return { kind:"three", phase:"choose", tried:{}, fireId:null, wrongCount:0, retreating:false,
              dials:[0,0], done:false, hintIdx:0,
-             startedAt:null, taskOpen:false, msg:"", msgType:"" };
+             startedAt:null, taskOpen:false, taskMsg:"", hintFreeze:{wrong:0,until:0}, msg:"", msgType:"" };
   }
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
   function $(sel, root){ return (root||rootEl).querySelector(sel); }
@@ -11747,7 +12489,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     var note = $("#wh3-penalty-note");
     if(note){
       note.style.display = d.penalty ? "" : "none";
-      note.textContent = d.penalty ? "⚠ 機關修煉中：通過分身之術才能回到四塔真門" : "";
+      note.textContent = d.penalty ? "⚠ 機關修煉中：重新通過熔岩初渡才能回到四塔真門" : "";
     }
     var html = "";
     d.order.forEach(function(id, i){
@@ -11793,7 +12535,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
       + '</div>'
       + '<div class="controls">'
       + '<button type="button" class="btn next" id="wh3-panorama-btn">🏆 過關宣言・欣賞富士山全景</button>'
-      + '<button type="button" class="btn" id="wh3-again-btn">再玩一次</button>'
+      + '<button type="button" class="btn" id="wh3-again-btn">🔁 再次重新挑戰本關</button>'
       + '</div>';
     var pb = $("#wh3-panorama-btn");
     if(pb) pb.addEventListener("click", function(){ onWh3FinaleButton(); });
@@ -11813,8 +12555,8 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
   /* ================= 關卡外框 ================= */
   function completeLevel(id){
     var d = tab();
-    /* 四塔真門懲罰修煉中通過分身之術，不算完成第五關，要返回四塔真門 */
-    if(id === "bunshin" && d.penalty) return;
+    /* 四塔真門懲罰修煉中重新通過熔岩初渡，不重算完成紀錄，要返回四塔真門 */
+    if(id === "task1" && d.penalty) return;
     d.completed[id] = true;
     playSFX('chime');
     var idx = d.order.indexOf(id);
@@ -11825,7 +12567,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     var isLast = d.current === d.order.length - 1;
     var nextBtn = "";
     if(st.done){
-      if(id === "bunshin" && d.penalty){
+      if(id === "task1" && d.penalty){
         nextBtn = '<button type="button" class="btn next" id="wh3-returnBtn">機關修煉完成，返回四塔真門 →</button>';
       } else {
         nextBtn = isLast
@@ -11836,7 +12578,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     /* 已解鎖的提示全部保留顯示，五關一致 */
     var hint = "";
     for(var hi=0; hi<st.hintIdx; hi++){
-      hint += '<div class="hintbox show"><span class="hlabel">提示 '+(hi+1)+'</span>'+esc(L.hints[hi])+'</div>';
+      hint += '<div class="hintbox show"><span class="hlabel">提示 '+(hi+1)+(hi===L.hints.length-1?'・分段解說':'')+'</span>'+esc(L.hints[hi])+'</div>';
     }
     $("#wh3-stage").innerHTML =
         '<div class="stage-head"><span class="step">第 '+(d.current+1)+' / '+d.order.length+' 道試煉</span>'
@@ -11906,8 +12648,14 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     return [c-y, c-x]; /* d2 */
   }
   /* 分身之術 L 缺角方向：0=東北、1=東南、2=西南、3=西北；
-     對稱軸種類對應的方向變換（照原第 3 關 L_TRANSFORM） */
+     對稱軸種類對應的方向變換（照原第 3 關 L_TRANSFORM）。
+     反射公式已窮舉驗證：56 條合法軸（水平／垂直半格、45° 斜線整格）
+     × 49 個位置 × 4 種缺角方向，落點與方向鏡像翻轉全數正確，
+     且反射為對合（同軸再傳送必回原位、原方向）。
+     最少 2 次解唯一：入口 (0,6) 缺角西北 --斜軸 y=x+1--> (5,1) 缺角西北
+     --水平軸 y=0.5--> 出口 (5,0) 缺角西南。 */
   var L_NAMES = ["缺角東北","缺角東南","缺角西南","缺角西北"];
+  var AXIS_NAMES = { h:"水平對稱軸", v:"垂直對稱軸", d1:"斜對稱軸（左上↘右下）", d2:"斜對稱軸（左下↗右上）" };
   var L_TRANSFORM = { h:[1,0,3,2], v:[3,2,1,0], d2:[0,3,2,1], d1:[2,1,0,3] };
   function lGlyphSVG(o, x, y, size, color){
     /* 2x2 方格缺一角的 L 形，置於 (x,y) 為中心、邊長 size */
@@ -11936,6 +12684,38 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     else if(kind==="d1") c = Math.round(my-mx);
     else c = Math.round(my+mx);
     /* 軸必須通過棋盤範圍 */
+    if(kind==="v") c = Math.max(-0.5, Math.min(board.W-0.5, c));
+    if(kind==="h") c = Math.max(-0.5, Math.min(board.H-0.5, c));
+    if(kind==="d1") c = Math.max(-(board.W-1), Math.min(board.H-1, c));
+    if(kind==="d2") c = Math.max(0, Math.min(board.W+board.H-2, c));
+    return { kind:kind, c:c };
+  }
+  /* 拖曳畫軸時以整段筆跡擬合（主成分方向＋筆跡重心），避免只用拖曳起訖兩點時
+     手指稍偏就吸附到相鄰一條斜線、看起來像同一條軸卻判定不同。 */
+  function axisFromPath(points, board){
+    if(!points || points.length < 2) return null;
+    var n = points.length, mx = 0, my = 0, i;
+    for(i=0;i<n;i++){ mx += points[i][0]; my += points[i][1]; }
+    mx /= n; my /= n;
+    var sxx = 0, syy = 0, sxy = 0, maxDist = 0;
+    for(i=0;i<n;i++){
+      var dx = points[i][0]-mx, dy = points[i][1]-my;
+      sxx += dx*dx; syy += dy*dy; sxy += dx*dy;
+      maxDist = Math.max(maxDist, Math.hypot(dx, dy));
+    }
+    if(maxDist < 0.25) return null;
+    var ang = 0.5 * Math.atan2(2*sxy, sxx-syy) * 180/Math.PI;
+    if(ang < 0) ang += 180;
+    var kind;
+    if(ang < 22.5 || ang >= 157.5) kind = "h";
+    else if(ang < 67.5) kind = "d1";
+    else if(ang < 112.5) kind = "v";
+    else kind = "d2";
+    var c;
+    if(kind==="v") c = Math.round(mx*2)/2;
+    else if(kind==="h") c = Math.round(my*2)/2;
+    else if(kind==="d1") c = Math.round(my-mx);
+    else c = Math.round(my+mx);
     if(kind==="v") c = Math.max(-0.5, Math.min(board.W-0.5, c));
     if(kind==="h") c = Math.max(-0.5, Math.min(board.H-0.5, c));
     if(kind==="d1") c = Math.max(-(board.W-1), Math.min(board.H-1, c));
@@ -12108,7 +12888,11 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     /* 對稱軸 */
     if(st.axis){
       var ep = axisEndpoints(st.axis, board);
-      s += '<line class="axisline" x1="'+ep[0][0]+'" y1="'+ep[0][1]+'" x2="'+ep[1][0]+'" y2="'+ep[1][1]+'"/>';
+      s += '<line x1="'+ep[0][0]+'" y1="'+ep[0][1]+'" x2="'+ep[1][0]+'" y2="'+ep[1][1]
+        + '" stroke="rgba(111,227,224,.28)" stroke-width="0.20" stroke-linecap="round"/>'
+        + '<line class="axisline" x1="'+ep[0][0]+'" y1="'+ep[0][1]+'" x2="'+ep[1][0]+'" y2="'+ep[1][1]+'"/>'
+        + '<circle class="axisdot" cx="'+ep[0][0]+'" cy="'+ep[0][1]+'" r="0.09"/>'
+        + '<circle class="axisdot" cx="'+ep[1][0]+'" cy="'+ep[1][1]+'" r="0.09"/>';
     }
     if(st.tapPoint){
       s += '<circle class="tapdot" cx="'+st.tapPoint[0]+'" cy="'+st.tapPoint[1]+'" r="0.20"/>'
@@ -12151,7 +12935,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
       + (board.previewFirst && st.moves===0
           ? "第一步有落點預覽：拖曳或點兩點畫對稱軸，綠色虛線圈就是鏡像落點；確認後按「傳送」。傳送之後預覽就會消失。"
           : board.clone
-            ? "拖曳或點兩點畫對稱軸（吸附水平／垂直／45°，可畫在半格位置）。落點與分身方向不會預先顯示，自己判斷鏡像後的落點與缺角方向，確認後按「傳送」；方向不吻合站不穩，不算次數。"
+            ? "拖曳或點兩點畫對稱軸（吸附水平／垂直／45°，可畫在半格位置），吸附後的對稱軸會以青色虛線顯示，傳送前先確認虛線位置。落點與分身方向不會預先顯示，自己判斷鏡像後的落點與缺角方向，確認後按「傳送」；方向不吻合站不穩，不算次數。"
             : board.previewFirst
               ? "落點預覽已消失。拖曳或點兩點畫對稱軸，自己判斷鏡像落點，確認後按「傳送」。"
               : "拖曳或點兩點畫對稱軸（吸附水平／垂直／45°，可畫在半格位置），確認後按「傳送」。這一關沒有落點預覽。")
@@ -12189,10 +12973,12 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     retry.type="button"; retry.className="btn" + (st.failed ? " primary" : "");
     retry.textContent = st.done && id==="bunshin" ? "再挑戰一次" : "重來本關";
     retry.addEventListener("click", function(){
-      var keepHint = st.hintIdx, keepStart = st.startedAt;
+      var keepHint = st.hintIdx, keepStart = st.startedAt, keepFreeze = st.hintFreeze, keepTaskMsg = st.taskMsg;
       tab().states[id] = freshLevelState(id);
       tab().states[id].hintIdx = keepHint;
       tab().states[id].startedAt = keepStart;
+      tab().states[id].hintFreeze = keepFreeze;
+      tab().states[id].taskMsg = keepTaskMsg;
       if(id==="bunshin" && tab().completed[id]) tab().states[id].done = false;
       renderAll();
     });
@@ -12205,7 +12991,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     var wrap = $("#wh3-boardWrap"); if(!wrap || wrap.dataset.bound) return;
     wrap.dataset.bound = "1";
     var board = BOARDS[id], st = levelState(id);
-    var downPoint = null, dragging = false;
+    var downPoint = null, dragging = false, dragPoints = [];
     function toGrid(e){
       var svg = $("#wh3-boardSvg");
       var r = svg.getBoundingClientRect();
@@ -12216,14 +13002,15 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
       if(st.done || st.failed) return;
       e.preventDefault();
       try{ wrap.setPointerCapture(e.pointerId); }catch(err){}
-      downPoint = toGrid(e); dragging = false;
+      downPoint = toGrid(e); dragging = false; dragPoints = [downPoint];
     });
     wrap.addEventListener("pointermove", function(e){
       if(!downPoint || st.done || st.failed) return;
       var p = toGrid(e);
+      dragPoints.push(p);
       if(Math.hypot(p[0]-downPoint[0], p[1]-downPoint[1]) > 0.3){
         dragging = true;
-        var ax = axisFromPoints(downPoint, p, board);
+        var ax = axisFromPath(dragPoints, board) || axisFromPoints(downPoint, p, board);
         if(ax){ st.axis = ax; st.tapPoint = null; refreshBoard(id); }
       }
     });
@@ -12242,9 +13029,9 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
           else setMsg(st, "兩點太近了，請點遠一點的位置。", "bad");
         }
       }
-      downPoint = null; dragging = false;
+      downPoint = null; dragging = false; dragPoints = [];
     });
-    wrap.addEventListener("pointercancel", function(){ downPoint=null; dragging=false; });
+    wrap.addEventListener("pointercancel", function(){ downPoint=null; dragging=false; dragPoints=[]; });
   }
   function refreshBoard(id){
     var st = levelState(id);
@@ -12272,8 +13059,11 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         return;
       }
       var nextOrient = L_TRANSFORM[st.axis.kind][st.orientation];
+      var axisKind = st.axis.kind;
       if(board.lGrid[land[1]][land[0]] !== nextOrient){
-        setMsg(st, "分身方向與落點石板的 L 不吻合，站不穩！換一條對稱軸試試（不算次數）。", "bad");
+        setMsg(st, "分身經"+AXIS_NAMES[axisKind]+"鏡像後是"+L_NAMES[nextOrient]
+          +"，落點石板是"+L_NAMES[board.lGrid[land[1]][land[0]]]
+          +"，方向不吻合，站不穩！換一條對稱軸試試（不算次數）。", "bad");
         var wrapC = $("#wh3-boardWrap");
         if(wrapC){ wrapC.classList.remove("shake"); void wrapC.offsetWidth; wrapC.classList.add("shake"); }
         return;
@@ -12297,7 +13087,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         st.msg = "已達上限 "+board.budget+" 次，還沒抵達出口 L。可以「復原上一步」或「重來本關」重新規畫對稱軸。";
         st.msgType = "bad";
       } else {
-        st.msg = "站穩了！目前分身方向："+L_NAMES[st.orientation]
+        st.msg = "站穩了！經"+AXIS_NAMES[axisKind]+"鏡像，目前分身方向："+L_NAMES[st.orientation]
           +"。已用 "+st.moves+" / "+board.budget+" 次，目標：出口 L。";
         st.msgType = "";
       }
@@ -12611,36 +13401,37 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
       + markIconPaths(kind) + '</svg>';
   }
 
-  /* 提示門檻（五關共用）：提示 1 進入本關滿 2 分鐘才能點開（按鈕倒數顯示）；
-     後續每個提示各要先完成一個小任務、答對才給。startedAt 在進關時才起算，
-     重來本關保留已解鎖提示與原計時，不重新等待；重置全部進度則全部重來。 */
+  /* 提示門檻（五道試煉共用）：提示 1 進入該試煉後，依教師設定等待
+     （預設 2 分鐘）才能點開（按鈕倒數顯示）；後續每個提示各要先完成
+     一個小任務、答對才給，小任務連錯 3 次凍結 2 分鐘。startedAt 在
+     第一次進入該試煉時起算；重來本關保留已解鎖提示與原計時。 */
   var HINT_GATE = {
-    task1:{ delay:120, tasks:{
+    task1:{ tasks:{
       2:{ q:"14 × 7 － 38 ＝ ?", a:60 },
       3:{ q:"125 ÷ 5 ＋ 46 ＝ ?", a:71 }
     }},
-    flip:{ delay:120, tasks:{
+    flip:{ tasks:{
       2:{ q:"18 × 6 － 23 ＝ ?", a:85 },
       3:{ q:"96 ÷ 8 ＋ 37 ＝ ?", a:49 },
       4:{ q:"7 × 8 ＋ 9 × 6 ＝ ?", a:110 }
     }},
-    three:{ delay:120, tasks:{
+    three:{ tasks:{
       2:{ q:"15 × 6 － 34 ＝ ?", a:56 },
       3:{ q:"96 ÷ 6 ＋ 29 ＝ ?", a:45 },
       4:{ q:"8 × 9 ＋ 7 × 6 ＝ ?", a:114 }
     }},
-    task3:{ delay:120, tasks:{
+    task3:{ tasks:{
       2:{ q:"16 × 8 － 47 ＝ ?", a:81 },
       3:{ q:"108 ÷ 9 ＋ 58 ＝ ?", a:70 }
     }},
-    bunshin:{ delay:120, tasks:{
+    bunshin:{ tasks:{
       2:{ q:"19 × 6 － 52 ＝ ?", a:62 },
       3:{ q:"144 ÷ 8 ＋ 67 ＝ ?", a:85 }
     }}
   };
   function hint1Remaining(id, st){
     if(!st.startedAt) st.startedAt = Date.now();
-    return Math.max(0, Math.ceil((st.startedAt + HINT_GATE[id].delay*1000 - Date.now())/1000));
+    return Math.max(0, Math.ceil((st.startedAt + hintWaitMs() - Date.now())/1000));
   }
   function gatedHintButton(id){
     var st = levelState(id), total = LEVELS[id].hints.length;
@@ -12670,12 +13461,12 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     btn.addEventListener("click", function(){
       if(st.hintIdx >= total) return;
       if(teacherMode){
-        st.hintIdx++; st.taskOpen = false;
-        renderStage();
+        st.hintIdx++; st.taskOpen = false; st.taskMsg = ""; freezeGateReset(st.hintFreeze);
+        persistWh3(true); renderStage();
       } else if(st.hintIdx === 0){
         if(hint1Remaining(id, st) > 0) return;
         st.hintIdx = 1;
-        renderStage();
+        persistWh3(true); renderStage();
       } else {
         st.taskOpen = true;
         renderStage();
@@ -12688,31 +13479,72 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
   function renderHintTask(id, st){
     var slotEl = $("#wh3-hintTaskSlot");
     if(!slotEl) return;
+    st.hintFreeze = freezeGateNorm(st.hintFreeze);
+    if(freezeGateExpired(st.hintFreeze)){
+      st.taskMsg = "❄ 凍結解除，連續錯誤已歸零。先想清楚再作答。";
+      persistWh3(true);
+    }
     if(!st.taskOpen || st.hintIdx < 1 || st.hintIdx >= LEVELS[id].hints.length){
       slotEl.innerHTML = "";
       return;
     }
     var next = st.hintIdx + 1, task = HINT_GATE[id].tasks[next];
-    slotEl.innerHTML = '<div class="taskbox"><span class="tlabel">小任務</span>'
-      + '答對才能拿到提示 '+next+'。'
+    var frozen = freezeGateFrozen(st.hintFreeze);
+    slotEl.innerHTML = '<div class="taskbox" style="position:relative;"><span class="tlabel">小任務</span>'
+      + '答對才能拿到提示 '+next+'。連續答錯 3 次將暫時凍結 2 分鐘。'
       + '<div class="taskrow"><span style="font-size:19px;font-weight:900">'+task.q+'</span>'
-      + '<input id="wh3-taskInput" type="number" inputmode="numeric" aria-label="小任務答案">'
-      + '<button type="button" class="btn primary" id="wh3-taskSubmit">送出</button></div>'
-      + '<div class="taskmsg" id="wh3-taskMsg" role="status"></div></div>';
+      + '<input id="wh3-taskInput" type="number" inputmode="numeric" aria-label="小任務答案"'+(frozen?' disabled':'')+'>'
+      + '<button type="button" class="btn primary" id="wh3-taskSubmit"'+(frozen?' disabled':'')+'>送出</button></div>'
+      + (teacherMode ? '<div style="margin-top:10px;"><button type="button" class="btn" id="wh3-taskTeacherUnlock">👩‍🏫 教師直接解鎖提示</button></div>' : '')
+      + '<div class="taskmsg" id="wh3-taskMsg" role="status">'+esc(st.taskMsg || "")+'</div>'
+      + (frozen ? freezeGateHtml(st.hintFreeze, '提示小任務', teacherMode,
+          '請利用這段時間先在紙上算出小任務的答案，再作答。') : '')
+      + '</div>';
+    function unlock(){
+      freezeGateReset(st.hintFreeze);
+      st.hintIdx = next;
+      st.taskOpen = false;
+      st.taskMsg = "";
+      playSFX('chime');
+      persistWh3(true);
+      renderStage();
+    }
     function submit(){
-      var v = $("#wh3-taskInput").value.trim();
+      if(freezeGateFrozen(st.hintFreeze)) return;
+      var input = $("#wh3-taskInput");
+      var v = input.value.trim();
       if(v !== "" && Number(v) === task.a){
-        st.hintIdx = next;
-        st.taskOpen = false;
-        renderStage();
+        unlock();
       } else {
-        $("#wh3-taskMsg").textContent = "不對，再算一次。";
-        $("#wh3-taskInput").select();
+        playSFX('error');
+        if(freezeGateError(st.hintFreeze)){
+          st.taskMsg = "❄ 提示小任務連續錯誤 3 次，暫時凍結 2 分鐘。請勿直接隨意猜測答案——先計算，再作答。";
+        } else {
+          st.taskMsg = "不對，再算一次。" + freezeGateWarn(st.hintFreeze);
+        }
+        persistWh3(true);
+        renderStage();
+        var nextInput = $("#wh3-taskInput");
+        if(nextInput && !nextInput.disabled) nextInput.focus();
       }
     }
     $("#wh3-taskSubmit").addEventListener("click", submit);
     $("#wh3-taskInput").addEventListener("keydown", function(e){
       if(e.key === "Enter") submit();
+    });
+    var teacherBtn = $("#wh3-taskTeacherUnlock");
+    if(teacherBtn) teacherBtn.addEventListener("click", function(){
+      if(teacherMode) unlock();
+    });
+    freezeGateBind(slotEl, st.hintFreeze, {
+      onExpire: function(){
+        st.taskMsg = "❄ 凍結解除，連續錯誤已歸零。先想清楚再作答。";
+        persistWh3(true); renderStage();
+      },
+      onTeacher: function(){
+        st.taskMsg = "👩‍🏫 教師已解除凍結，連續錯誤歸零。";
+        persistWh3(true); renderStage();
+      }
     });
   }
 
@@ -12803,10 +13635,12 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     var retry = document.createElement("button");
     retry.type="button"; retry.className="btn"; retry.textContent="重來本關";
     retry.addEventListener("click", function(){
-      var keepHint = st.hintIdx, keepStart = st.startedAt;
+      var keepHint = st.hintIdx, keepStart = st.startedAt, keepFreeze = st.hintFreeze, keepTaskMsg = st.taskMsg;
       tab().states.flip = freshLevelState("flip");
       tab().states.flip.hintIdx = keepHint;
       tab().states.flip.startedAt = keepStart;
+      tab().states.flip.hintFreeze = keepFreeze;
+      tab().states.flip.taskMsg = keepTaskMsg;
       renderAll();
     });
     slot.appendChild(retry);
@@ -13027,17 +13861,18 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
       + '<div class="sname">'+t.name+'</div></div>';
   }
   var towerFireTimer = null;
-  function retreatToBunshin(st){
-    /* 第二次選錯：退回分身之術重玩，四塔真門重置（提示計時重新開始） */
+  function retreatToTask1(st){
+    /* 第二次選錯：退回第一道試煉「熔岩初渡」重玩，四塔真門重置（提示計時重新開始）；
+       重新通過熔岩初渡後，按返回按鈕回到四塔真門（翻轉真相的完成紀錄保留）。 */
     var d = tab();
     if(d.states.three !== st) return;
     d.states.three = freshLevelState("three");
     d.states.three.startedAt = null; /* 重新進關時才開始計時 */
-    d.states.bunshin = freshLevelState("bunshin");
+    d.states.task1 = freshLevelState("task1");
     d.penalty = true;
-    d.states.bunshin.msg = "機關啟動，你被送回分身之術修煉。重新通過這一關，才能回到四塔真門。";
-    d.states.bunshin.msgType = "bad";
-    d.current = d.order.indexOf("bunshin");
+    d.states.task1.msg = "機關啟動，你被送回第一道試煉「熔岩初渡」修煉。重新通過這一關，才能回到四塔真門。";
+    d.states.task1.msgType = "bad";
+    d.current = d.order.indexOf("task1");
     renderAll();
     scrollToStage();
   }
@@ -13056,16 +13891,16 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
       st.wrongCount++;
       if(st.wrongCount >= 2){
         st.retreating = true;
-        st.msg = "假門！第二次開錯，機關啟動——退回分身之術！";
+        st.msg = "假門！第二次開錯，機關啟動——退回熔岩初渡！";
       } else {
-        st.msg = "假門！火焰從門縫噴出，石塔紋絲不動。機關已記下一次：再開錯一次，就會被送回分身之術重玩。";
+        st.msg = "假門！火焰從門縫噴出，石塔紋絲不動。機關已記下一次：再開錯一次，就會被送回熔岩初渡重玩。";
       }
       st.msgType = "bad";
       renderStage();
       if(towerFireTimer) clearTimeout(towerFireTimer);
       towerFireTimer = setTimeout(function(){
         if(st.retreating){
-          if(curLevelId()==="three" && levelState("three")===st) retreatToBunshin(st);
+          if(curLevelId()==="three" && levelState("three")===st) retreatToTask1(st);
         } else if(st.fireId === id){
           st.fireId = null;
           if(curLevelId()==="three" && levelState("three")===st) renderStage();
@@ -13145,10 +13980,12 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     var retry = document.createElement("button");
     retry.type="button"; retry.className="btn"; retry.textContent="重來本關";
     retry.addEventListener("click", function(){
-      var keepHint = st.hintIdx, keepStart = st.startedAt;
+      var keepHint = st.hintIdx, keepStart = st.startedAt, keepFreeze = st.hintFreeze, keepTaskMsg = st.taskMsg;
       tab().states.three = freshLevelState("three");
       tab().states.three.hintIdx = keepHint;
       tab().states.three.startedAt = keepStart;
+      tab().states.three.hintFreeze = keepFreeze;
+      tab().states.three.taskMsg = keepTaskMsg;
       renderAll();
     });
     slot.appendChild(retry);
@@ -13203,7 +14040,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
   // STAGE 4: 三幕封印（原生整合，比照第 2、3 關架構）
   // 幕一 失落的監測站（峽谷冷卻線・鏡像最短路徑）→ 幕二 冷卻閥聯動降壓
   // （三閥畢氏推理・估計區間）→ 幕三 畢氏旋轉之鎖（六道方根光孔＋
-  // 翻面轉盤投影 GEYSER）。每幕提示 1 兩分鐘後解鎖、後續提示完成小任務、
+  // 翻面轉盤投影 GEYSER）。每幕提示 1 依教師設定等待（預設 2 分鐘）後解鎖、後續提示完成小任務、
   // 最終提示分段解說。關卡故事面板、教師閘門、進度碼、背景音樂
   // Hard Rock Extreme Sports Action、過關宣言與黃石全景皆由主程式提供，
   // 三幕直接渲染在本關版面內（eg-act-stepper 依序呈現），不嵌入整頁。
@@ -13224,13 +14061,14 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
   return {
   current: 0, unlocked: 1, completed: [false, false, false],
   act1: { px: 3, mirror: false, solved: false, total: '', pxIn: '', msg: '', msgType: ''},
-  act2: { tab: 0, sel: [null, null, null], solved: false, pressure: 100, msg: '', msgType: ''},
+  act2: { tab: 0, sel: [null, null, null], solved: false, pressure: 100, msg: '', msgType: '', freeze: { wrong: 0, until: 0 }},
   act3: { qIdx: 0, punched: {}, disc: ['wave', 'flame', 'pine'], flipped: false, rot: 0,
   aligned: false, holesDone: false, projected: false, word: '', pouch: false,
+  taskWrong: [0, 0, 0, 0, 0, 0], freezeUntil: [0, 0, 0, 0, 0, 0],
   msg: '', msgType: '', discMsg: '', discMsgType: ''},
-  hints: { 1: { idx: 0, startedAt: null, taskOpen: false, taskMsg: ''},
-  2: { idx: 0, startedAt: null, taskOpen: false, taskMsg: ''},
-  3: { idx: 0, startedAt: null, taskOpen: false, taskMsg: ''}},
+  hints: { 1: { idx: 0, startedAt: null, taskOpen: false, taskMsg: '', freeze: { wrong: 0, until: 0 }},
+  2: { idx: 0, startedAt: null, taskOpen: false, taskMsg: '', freeze: { wrong: 0, until: 0 }},
+  3: { idx: 0, startedAt: null, taskOpen: false, taskMsg: '', freeze: { wrong: 0, until: 0 }}},
   hintUsed: 0, startedAt: Date.now()
   };
   }
@@ -13256,14 +14094,20 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
   }
   });
   if (!Array.isArray(g.act2.sel) || g.act2.sel.length!== 3) g.act2.sel = [null, null, null];
+  g.act2.freeze = freezeGateNorm(g.act2.freeze);
   if (!Array.isArray(g.act3.disc) || g.act3.disc.length!== 3) g.act3.disc = ['wave', 'flame', 'pine'];
   if (!g.act3.punched || typeof g.act3.punched!== 'object') g.act3.punched = {};
+  if (!Array.isArray(g.act3.taskWrong) || g.act3.taskWrong.length!== 6) g.act3.taskWrong = [0, 0, 0, 0, 0, 0];
+  else g.act3.taskWrong = g.act3.taskWrong.map(function (n) { return Math.max(0, Math.min(3, Number(n) || 0));});
+  if (!Array.isArray(g.act3.freezeUntil) || g.act3.freezeUntil.length!== 6) g.act3.freezeUntil = [0, 0, 0, 0, 0, 0];
+  else g.act3.freezeUntil = g.act3.freezeUntil.map(function (n) { return Number(n) || 0;});
   if (raw.hints && typeof raw.hints === 'object') {
   [1, 2, 3].forEach(function (a) {
   var h = raw.hints[a] || raw.hints[String(a)];
   if (h && typeof h === 'object') {
   g.hints[a].idx = Math.max(0, Math.min(3, Number(h.idx) || 0));
   g.hints[a].startedAt = h.startedAt || null;
+  g.hints[a].freeze = freezeGateNorm(h.freeze);
   }
   });
   }
@@ -13323,12 +14167,65 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
   if (!mainSolved) triggerMainSolved(4, callbacks);
   if (global.AppShowPanoramicVictory) global.AppShowPanoramicVictory(4, true);
   }
+  /* 畢氏旋轉之鎖防亂點：六份物證小任務各自計算連續錯誤；同一份物證連錯
+     3 次，該任務暫時凍結 2 分鐘，跳出倒數並顯示「請勿直接隨意猜測答案」，
+     倒數期間石板不能點選，結束後解除凍結、連續錯誤歸零。凍結截止時間存入
+     進度，重新整理或切換幕別都不能繞過。教師試玩模式也照樣觸發，方便教師
+     實際驗證；凍結畫面會提供教師專用解除按鈕，避免試玩時被迫等滿 2 分鐘。 */
+  var FREEZE_MS = 120000;
+  function circled(n) { return ['①', '②', '③', '④', '⑤', '⑥'][n] || String(n + 1);}
+  function taskFrozen(idx) {
+  return idx >= 0 && idx < 6 && (Number(G.act3.freezeUntil[idx]) || 0) > Date.now();
+  }
+  function freezeRemaining(idx) {
+  return Math.max(0, Math.ceil(((Number(G.act3.freezeUntil[idx]) || 0) - Date.now()) / 1000));
+  }
+  function fmtCountdown(sec) { return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');}
+  /* 凍結到期時清掉該任務的凍結與連錯；回傳 true 表示剛解除 */
+  function clearExpiredFreeze(idx) {
+  if (idx < 0 || idx >= 6) return false;
+  var until = Number(G.act3.freezeUntil[idx]) || 0;
+  if (until && until <= Date.now()) {
+  G.act3.freezeUntil[idx] = 0; G.act3.taskWrong[idx] = 0; return true;
+  }
+  return false;
+  }
+  /* 登記一次錯誤；回傳 true 表示該任務已進入凍結 */
+  function registerTaskError(idx) {
+  G.act3.taskWrong[idx] = (Number(G.act3.taskWrong[idx]) || 0) + 1;
+  if (G.act3.taskWrong[idx] < 3) return false;
+  G.act3.freezeUntil[idx] = Date.now() + FREEZE_MS;
+  return true;
+  }
+  function taskErrorWarning(idx) {
+  var n = Number(G.act3.taskWrong[idx]) || 0;
+  return '（本任務連續錯誤 ' + n + ' / 3，再錯 ' + (3 - n) + ' 次將暫時凍結 2 分鐘）';
+  }
+  function stopFreezeTicker() {
+  if (st4.freezeTimer) { clearInterval(st4.freezeTimer); st4.freezeTimer = null;}
+  }
+  function startFreezeTicker() {
+  stopFreezeTicker();
+  st4.freezeTimer = setInterval(function () {
+  var a = G.act3, idx = a.qIdx;
+  if (idx >= 6 || !taskFrozen(idx)) {
+  stopFreezeTicker();
+  if (clearExpiredFreeze(idx) && G.current === 2) {
+  a.msg = '❄ 凍結解除，連續錯誤已歸零。先算出答案化成單一根號 √□，再點選孔洞。';
+  a.msgType = 'ok'; playSFX('chime'); persist(true); renderAct3();
+  }
+  return;
+  }
+  var el = $('#ys4-freeze-count');
+  if (el) el.textContent = fmtCountdown(freezeRemaining(idx));
+  }, 250);
+  }
   function scrollToStage() {
   var el = $('#ys4-stage');
   if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start'});
   }
   
-  /* ---------- 提示：提示 1 進入該幕滿 2 分鐘解鎖；提示 2/3 小任務 ---------- */
+  /* ---------- 提示：提示 1 進入該幕後依教師設定等待（預設 2 分鐘）；提示 2/3 小任務 ---------- */
   var HINTS = {
   1: [
   '把岩漿河岸當作一面鏡子！光線或最短路徑從 A 經河岸 P 反射到 B 時，「入射角會等於反射角」。試著啟動「對岸鏡像投影」，看看鏡像點 A′、水閘 P 與反應爐 B 會連成什麼？',
@@ -13357,7 +14254,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
   function hintRemaining(act) {
   var h = G.hints[act];
   if (!h.startedAt) h.startedAt = Date.now();
-  return Math.max(0, Math.ceil((h.startedAt + 120000 - Date.now()) / 1000));
+  return Math.max(0, Math.ceil((h.startedAt + hintWaitMs() - Date.now()) / 1000));
   }
   function hintsHtml(act) {
   var h = G.hints[act];
@@ -13368,7 +14265,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
   if (h.idx < 3) {
   var next = h.idx + 1;
   var label;
-  if (teacherMode) label = '提示 ' + next + '（教師直接解鎖）';
+  if (teacherMode) label = next === 1 ? '提示 1（教師直接解鎖）' : '提示 ' + next + '（小任務／教師直接解鎖）';
   else if (next === 1) {
   var rem = hintRemaining(act);
   label = rem > 0
@@ -13378,14 +14275,19 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
   var disabled = (!teacherMode && next === 1 && hintRemaining(act) > 0)? ' disabled': '';
   html += '<div class="ys-hintbtns" style="margin-top:12px;"><button type="button" class="ys-hintbtn' +
   (disabled? ' locked': '') + '" id="ys4-hint-btn"' + disabled + '>' + label + '</button></div>';
-  if (h.taskOpen && next > 1 &&!teacherMode) {
+  if (h.taskOpen && next > 1) {
   var t = HINT_TASKS[act + '-' + next];
-  html += '<div class="ys-taskbox"><span class="ys-tlabel">小任務</span>答對才能拿到提示 ' + next + '。' +
+  if (freezeGateExpired(h.freeze)) h.taskMsg = '❄ 凍結解除，連續錯誤已歸零。先想清楚再作答。';
+  var hintFrozen = freezeGateFrozen(h.freeze);
+  html += '<div class="ys-taskbox" style="position:relative;"><span class="ys-tlabel">小任務</span>答對才能拿到提示 ' + next + '。連續答錯 3 次將暫時凍結 2 分鐘。' +
   '<div style="margin-top:8px;font-weight:700;">' + escapeHtml(t.q) + '</div>' +
   '<div class="ys-opts">' + t.opts.map(function (o, oi) {
-  return '<button type="button" class="ys-optbtn ys-task-opt" data-oi="' + oi + '">' + escapeHtml(o) + '</button>';
+  return '<button type="button" class="ys-optbtn ys-task-opt" data-oi="' + oi + '"' + (hintFrozen ? ' disabled' : '') + '>' + escapeHtml(o) + '</button>';
   }).join('') + '</div>' +
-  '<div class="ys-taskmsg" role="status">' + escapeHtml(h.taskMsg || '') + '</div></div>';
+  (teacherMode ? '<div style="margin-top:10px;"><button type="button" class="ys-hintbtn ys-task-teacher-unlock">👩‍🏫 教師直接解鎖提示</button></div>' : '') +
+  '<div class="ys-taskmsg" role="status">' + escapeHtml(h.taskMsg || '') + '</div>' +
+  (hintFrozen ? freezeGateHtml(h.freeze, '提示小任務', teacherMode, '請利用這段時間先在紙上算出小任務的答案，再作答。') : '') +
+  '</div>';
   }
   } else {
   html += '<div class="ys-hintbtns" style="margin-top:12px;"><button type="button" class="ys-hintbtn" disabled>提示已全部顯示</button></div>';
@@ -13397,7 +14299,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
   if (btn) btn.addEventListener('click', function () {
   var h = G.hints[act];
   if (h.idx >= 3) return;
-  if (teacherMode) { h.idx++; h.taskOpen = false; playSFX('click'); persist(true); rerender(); return;}
+  if (teacherMode && h.idx === 0) { h.idx++; h.taskOpen = false; playSFX('click'); persist(true); rerender(); return;}
   if (h.idx === 0) {
   if (hintRemaining(act) > 0) return;
   h.idx = 1; G.hintUsed++; playSFX('click'); persist(true); rerender();
@@ -13408,14 +14310,39 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
   $all('.ys-task-opt').forEach(function (b) {
   b.addEventListener('click', function () {
   var h = G.hints[act];
+  if (freezeGateFrozen(h.freeze)) return;
   var t = HINT_TASKS[act + '-' + (h.idx + 1)];
   if (Number(b.getAttribute('data-oi')) === t.ans) {
+  freezeGateReset(h.freeze);
   h.idx++; h.taskOpen = false; h.taskMsg = ''; G.hintUsed++;
   playSFX('chime'); persist(true); rerender();
+  } else if (freezeGateError(h.freeze)) {
+  h.taskMsg = '❄ 提示小任務連續錯誤 3 次，暫時凍結 2 分鐘。請勿直接隨意猜測答案——先計算，再作答。';
+  playSFX('error'); persist(true); rerender();
   } else {
-  h.taskMsg = '不對，再想想。'; playSFX('error'); rerender();
+  h.taskMsg = '不對，再想想。' + freezeGateWarn(h.freeze); playSFX('error'); persist(true); rerender();
   }
   });
+  });
+  var teacherUnlockBtn = $('.ys-task-teacher-unlock');
+  if (teacherUnlockBtn) teacherUnlockBtn.addEventListener('click', function () {
+  var h = G.hints[act];
+  if (!teacherMode || h.idx >= 3) return;
+  freezeGateReset(h.freeze);
+  h.idx++; h.taskOpen = false; h.taskMsg = '';
+  playSFX('unlock'); persist(true); rerender();
+  });
+  freezeGateBind($('.ys-hints'), G.hints[act].freeze, {
+  onExpire: function () {
+  var h = G.hints[act];
+  h.taskMsg = '❄ 凍結解除，連續錯誤已歸零。先想清楚再作答。';
+  persist(true); rerender();
+  },
+  onTeacher: function () {
+  var h = G.hints[act];
+  h.taskMsg = '👩‍🏫 教師已解除凍結，連續錯誤歸零。';
+  persist(true); rerender();
+  }
   });
   }
   function refreshHintBtn() {
@@ -13677,18 +14604,23 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
             "</g></svg></div>" +
           "<div class='ys-vgauge-readout'>目前刻度：<b>" + ((sel === null || sel === undefined) ? '未校準' : (sel + '～' + (sel + 1))) + "</b></div>" +
           "<div class='ys-vgauge-btns'>" +
-            "<button type='button' class='ys-vgauge-btn' data-vi='" + vi + "' data-step='-1'" + (a.solved ? ' disabled' : '') + ">⟲ 逆轉</button>" +
-            "<button type='button' class='ys-vgauge-btn' data-vi='" + vi + "' data-step='1'" + (a.solved ? ' disabled' : '') + ">⟳ 順轉</button>" +
+            "<button type='button' class='ys-vgauge-btn' data-vi='" + vi + "' data-step='-1'" + ((a.solved || freezeGateFrozen(a.freeze)) ? ' disabled' : '') + ">⟲ 逆轉</button>" +
+            "<button type='button' class='ys-vgauge-btn' data-vi='" + vi + "' data-step='1'" + ((a.solved || freezeGateFrozen(a.freeze)) ? ' disabled' : '') + ">⟳ 順轉</button>" +
           "</div></div>";
       }).join('');
     }
     function renderAct2() {
       var a = G.act2;
       if (!G.hints[2].startedAt) G.hints[2].startedAt = Date.now();
+      if (!a.solved && freezeGateExpired(a.freeze)) {
+        a.msg = '❄ 凍結解除，連續錯誤已歸零。先算出三座閥門的斜長區間，再拉下總洩壓拉桿。';
+        a.msgType = 'ok'; persist(true);
+      }
+      var valveFrozen = !a.solved && freezeGateFrozen(a.freeze);
       var v = VALVES[a.tab];
       var needleDeg = -75 + (a.pressure / 100) * 150;
       $('#ys4-stage').innerHTML = '<div class="ys-act">' + actHead(1) +
-        '<p class="ys-story">裝備箱裡的破損筆記寫著：<b>三座冷卻閥必須同時轉至正確刻度，地熱總壓力表才會完全洩壓</b>。點擊上方三座閥門頁籤檢視現場勘測照，再轉動下方擬真壓力閥門指針至斜長所在的整數區間，全部調好後拉下總洩壓拉桿！</p>' +
+        '<p class="ys-story">裝備箱裡的破損筆記寫著：<b>三座冷卻閥必須同時轉至正確刻度，地熱總壓力表才會完全洩壓</b>。點擊上方三座閥門頁籤檢視現場勘測照，再轉動下方擬真壓力閥門指針至斜長所在的整數區間，全部調好後拉下總洩壓拉桿！<b>注意：總洩壓拉桿連續拉錯 3 次，閥門機關將暫時凍結 2 分鐘——請勿直接隨意猜測答案，先計算，再拉桿。</b></p>' +
         '<div class="ys-panel' + (a.solved ? ' cooled-panel' : '') + '" id="ys4-act2-panel">' +
           '<div class="ys-pressure-hud">' +
             '<div><div class="ys-plabel">地熱總壓力 <b id="ys4-p-text" style="color:var(--ys-ember2)">' + a.pressure + '%</b></div>' +
@@ -13717,12 +14649,13 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
           '<div class="ys-vsurvey-bar"><div class="ys-vriddle">' + v.riddle + '</div>' +
             v.tags.map(function (t) { return '<span class="ys-vtag">📏 ' + escapeHtml(t) + '</span>'; }).join('') +
             '<span class="ys-vgoal">' + escapeHtml(v.goal) + '</span></div>' +
-          '<div class="ys-vconsole" id="ys4-valve-console">' +
+          '<div class="ys-vconsole" id="ys4-valve-console" style="position:relative;">' +
             '<div class="ys-valve-gauges" id="ys4-valve-gauges">' + valveGaugesHtml() + '</div>' +
             '<div class="ys-rowflex" style="justify-content:center;margin-top:4px;">' +
-              '<button class="ys-bigbtn" id="ys4-pull-lever" type="button"' + (a.solved ? ' disabled' : '') + '>' +
-                (a.solved ? '✓ 洩壓完成（壓力 0%）' : '⚡ 拉下總洩壓拉桿') + '</button>' +
+              '<button class="ys-bigbtn" id="ys4-pull-lever" type="button"' + ((a.solved || valveFrozen) ? ' disabled' : '') + '>' +
+                (a.solved ? '✓ 洩壓完成（壓力 0%）' : (valveFrozen ? '❄ 機關凍結中' : '⚡ 拉下總洩壓拉桿')) + '</button>' +
             '</div>' +
+            (valveFrozen ? freezeGateHtml(a.freeze, '冷卻閥機關', teacherMode, '請利用這段時間先算出三座閥門的斜長落在哪些整數區間，再拉下總洩壓拉桿。') : '') +
           '</div>' +
           '<p class="ys-msg ' + a.msgType + '" role="status">' + escapeHtml(a.msg) + '</p>' +
           (a.solved
@@ -13745,7 +14678,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
       });
       var gauges = $('#ys4-valve-gauges');
       gauges.addEventListener('click', function (e) {
-        if (a.solved) return;
+        if (a.solved || freezeGateFrozen(a.freeze)) return;
         var btn = e.target.closest('.ys-vgauge-btn');
         if (btn) {
           var vi = Number(btn.getAttribute('data-vi')), step = Number(btn.getAttribute('data-step'));
@@ -13770,7 +14703,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         }
       });
       gauges.addEventListener('keydown', function (e) {
-        if (a.solved || (e.key !== 'Enter' && e.key !== ' ')) return;
+        if (a.solved || freezeGateFrozen(a.freeze) || (e.key !== 'Enter' && e.key !== ' ')) return;
         var tick = e.target.closest ? e.target.closest('.ys-vgauge-tick') : null;
         if (!tick) return;
         e.preventDefault();
@@ -13779,7 +14712,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         playSFX('click'); persist(false); renderAct2();
       });
       $('#ys4-pull-lever').addEventListener('click', function () {
-        if (a.solved) return;
+        if (a.solved || freezeGateFrozen(a.freeze)) return;
         if (a.sel[0] == null || a.sel[1] == null || a.sel[2] == null) {
           a.msg = '三座壓力閥門都必須先轉至正確刻度，才能拉下總洩壓拉桿！';
           a.msgType = 'err'; playSFX('error'); persist(true); renderAct2();
@@ -13789,14 +14722,27 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         VALVES.forEach(function (vv, i) { if (a.sel[i] === vv.ans) ok++; });
         a.pressure = 100 - Math.round((ok / 3) * 100);
         if (ok === 3) {
-          a.solved = true;
+          a.solved = true; freezeGateReset(a.freeze);
           a.msg = '轟隆——三道蒸氣管同步洩壓，地熱壓力歸零！冷卻室牆面的水霧散去，露出隱藏符文！';
           a.msgType = 'ok'; playSFX('success'); completeAct(1); renderAll();
+        } else if (freezeGateError(a.freeze)) {
+          a.msg = '❄ 冷卻閥機關連續錯誤 3 次，暫時凍結 2 分鐘。請勿直接隨意猜測答案——先計算，再拉桿。';
+          a.msgType = 'err'; playSFX('error'); persist(true); renderAct2();
         } else {
-          a.msg = '壓力震盪後卡在 ' + a.pressure + '%！目前仍有 ' + (3 - ok) + ' 座閥門刻度異常——請重新點選上方勘測照核對斜邊長度。';
+          a.msg = '壓力震盪後卡在 ' + a.pressure + '%！目前仍有 ' + (3 - ok) + ' 座閥門刻度異常——請重新點選上方勘測照核對斜邊長度。' + freezeGateWarn(a.freeze);
           a.msgType = 'err'; playSFX('error'); persist(true); renderAct2();
           var vc = $('#ys4-valve-console');
           if (vc) { vc.classList.add('ys-shake'); setTimeout(function () { vc.classList.remove('ys-shake'); }, 450); }
+        }
+      });
+      freezeGateBind($('#ys4-valve-console'), a.freeze, {
+        onExpire: function () {
+          a.msg = '❄ 凍結解除，連續錯誤已歸零。先算出三座閥門的斜長區間，再拉下總洩壓拉桿。';
+          a.msgType = 'ok'; persist(true); renderAct2();
+        },
+        onTeacher: function () {
+          a.msg = '👩‍🏫 教師已解除凍結，連續錯誤歸零。';
+          a.msgType = 'ok'; persist(true); renderAct2();
         }
       });
       bindHints(2, renderAct2);
@@ -13946,6 +14892,11 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
     function renderAct3() {
       var a = G.act3;
       if (!G.hints[3].startedAt) G.hints[3].startedAt = Date.now();
+      if (a.qIdx < QUESTIONS.length && clearExpiredFreeze(a.qIdx)) {
+        a.msg = '❄ 凍結解除，連續錯誤已歸零。先算出答案化成單一根號 √□，再點選孔洞。';
+        a.msgType = 'ok'; persist(true);
+      }
+      var frozen = a.qIdx < QUESTIONS.length && taskFrozen(a.qIdx);
       var qHead, qBody;
       if (a.projected) {
         qHead = '聖光投影完成・密語顯影';
@@ -13966,12 +14917,13 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         : '🔒 請先完成左側六道物證鑿孔（' + a.qIdx + ' / 6），轉盤機關才會解鎖啟動。';
       var discDisabled = (!a.holesDone || a.aligned) ? ' disabled' : '';
       $('#ys4-stage').innerHTML = '<div class="ys-act">' + actHead(2) +
-        '<p class="ys-story">壓力歸零，主控室大門前浮現<b>六座方根石板光孔</b>與中央的<b>「畢氏旋轉之鎖」</b>。先破解六份現場物證、點亮全部六個方根孔洞，再拿出冷卻室拓印的石壁符文，<b>旋轉並翻面轉盤</b>將聖光導向孔洞，投射出最後的逃脫密語！</p>' +
+        '<p class="ys-story">壓力歸零，主控室大門前浮現<b>六座方根石板光孔</b>與中央的<b>「畢氏旋轉之鎖」</b>。先破解六份現場物證、點亮全部六個方根孔洞，再拿出冷卻室拓印的石壁符文，<b>旋轉並翻面轉盤</b>將聖光導向孔洞，投射出最後的逃脫密語！<b>注意：每一份物證小任務連續錯誤 3 次，該任務將暫時凍結 2 分鐘——請勿直接隨意猜測答案，先計算，再點選。</b></p>' +
         '<div class="ys-grid2">' +
           '<div class="ys-panel">' +
             '<h3 style="margin:0;font-family:\'Noto Serif TC\',serif;">一・鑿開六道方根光孔</h3>' +
             '<p style="color:var(--ys-dim);margin:6px 0 0">依序解開六份現場物證，將答案化為單一根號並在石板上點出對應孔洞。</p>' +
             '<div class="ys-qcard"><div class="ys-qno">' + qHead + '</div>' + qBody + '</div>' +
+            '<div class="ys-cells-wrap">' +
             '<div class="ys-cells" id="ys4-cells">' + CELLS.map(function (n) {
               var punched = !!a.punched[n];
               var letter = '';
@@ -13979,11 +14931,25 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
                 QUESTIONS.forEach(function (qq) { if (qq.rad === n) letter = qq.letter; });
               } else if (punched) letter = '✦';
               return '<button type="button" class="ys-cell' + (punched ? ' punched' : '') + '" data-rad="' + n + '"' +
-                (punched ? ' data-letter="' + letter + '" disabled' : '') + '>√' + n + '</button>';
+                (punched ? ' data-letter="' + letter + '" disabled' : (frozen ? ' disabled' : '')) + '>√' + n + '</button>';
             }).join('') + '</div>' +
             '<div class="ys-slots">' + QUESTIONS.map(function (_, i) {
               return '<div class="ys-slot' + (i < a.qIdx || a.projected ? ' fill' : '') + '" id="ys4-slot-' + i + '">' + slotLetter(i) + '</div>';
             }).join('') + '</div>' +
+            (frozen
+              ? '<div class="ys-freeze" role="alertdialog" aria-label="物證' + circled(a.qIdx) + '任務暫時凍結">' +
+                  '<div class="ys-freeze-card">' +
+                    '<div class="ys-freeze-title">❄ 機關凍結</div>' +
+                    '<p>物證' + circled(a.qIdx) + '連續錯誤 3 次，此任務暫時凍結。</p>' +
+                    '<p class="ys-freeze-warn">請勿直接隨意猜測答案</p>' +
+                    '<div class="ys-freeze-count" id="ys4-freeze-count">' + fmtCountdown(freezeRemaining(a.qIdx)) + '</div>' +
+                    '<p class="ys-freeze-note">倒數結束後自動解除凍結、連續錯誤歸零。請利用這段時間先在紙上算出答案，化成單一根號 √□ 再點選。</p>' +
+                    (teacherMode
+                      ? '<button type="button" class="ys-freeze-teacher-btn" id="ys4-teacher-unfreeze">👩‍🏫 教師解除凍結</button>'
+                      : '') +
+                  '</div></div>'
+              : '') +
+            '</div>' +
             (a.projected
               ? '<div><p style="color:var(--ys-teal);margin:10px 0 0;font-weight:700">✨ 聖光穿孔投射完成！把顯影的六字母密語輸入主控室：</p>' +
                   '<div class="ys-rowflex">' +
@@ -14023,19 +14989,39 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         '</div>' +
         hintsHtml(3) + nextBtnHtml(2) +
       '</div>';
+      if (frozen) startFreezeTicker(); else stopFreezeTicker();
+      var teacherUnfreezeBtn = $('#ys4-teacher-unfreeze');
+      if (teacherUnfreezeBtn) {
+        teacherUnfreezeBtn.addEventListener('click', function () {
+          if (!teacherMode || a.qIdx >= QUESTIONS.length) return;
+          a.freezeUntil[a.qIdx] = 0;
+          a.taskWrong[a.qIdx] = 0;
+          a.msg = '👩‍🏫 教師已解除凍結，連續錯誤歸零。';
+          a.msgType = 'ok';
+          playSFX('unlock'); persist(true); renderAct3();
+        });
+      }
       $('#ys4-cells').addEventListener('click', function (e) {
         var b = e.target.closest('.ys-cell');
         if (!b || a.qIdx >= QUESTIONS.length) return;
+        if (taskFrozen(a.qIdx)) return;
         var n = Number(b.getAttribute('data-rad'));
         if (a.punched[n]) return;
         if (n === QUESTIONS[a.qIdx].rad) {
+          a.taskWrong[a.qIdx] = 0; a.freezeUntil[a.qIdx] = 0;
           a.punched[n] = true;
           a.qIdx++;
           if (a.qIdx >= QUESTIONS.length) a.holesDone = true;
           a.msg = '晶孔鑿開並蓄能完畢（' + a.qIdx + ' / 6）！'; a.msgType = 'ok';
           playSFX('chime'); persist(true); renderAct3();
         } else {
-          a.msg = '這格是實心的，鑿不開。先把這份物證的答案化成單一根號 √□ 再找。';
+          var idx = a.qIdx;
+          if (registerTaskError(idx)) {
+            a.msg = '❄ 物證' + circled(idx) + '連續錯誤 3 次，任務暫時凍結 2 分鐘。請勿直接隨意猜測答案——先計算，再點選。';
+            a.msgType = 'err'; playSFX('error'); persist(true); renderAct3();
+            return;
+          }
+          a.msg = '這格是實心的，鑿不開。先把這份物證的答案化成單一根號 √□ 再找。' + taskErrorWarning(idx);
           a.msgType = 'err'; playSFX('error'); persist(true); renderAct3();
           var nb = rootEl.querySelector('.ys-cell[data-rad="' + n + '"]');
           if (nb) { nb.classList.add('ys-shake'); setTimeout(function () { nb.classList.remove('ys-shake'); }, 450); }
@@ -14070,7 +15056,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
           playSFX('success'); persist(true); renderAct3();
           projectLetters(0);
         } else {
-          a.discMsg = '機關低鳴——有一道紋路還沒歸位，無法導引聖光。'; a.discMsgType = 'err';
+          a.discMsg = '機關低鳴——有一道紋路還沒歸位，無法導引聖光。先對照拓片確認三紋位置，再啟動投影。'; a.discMsgType = 'err';
           playSFX('error'); persist(true); renderAct3();
           var wrap = $('#ys4-disc-wrap');
           if (wrap) { wrap.classList.add('ys-shake'); setTimeout(function () { wrap.classList.remove('ys-shake'); }, 450); }
@@ -14131,7 +15117,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         '</div>' +
         '<div class="ys-rowflex" style="justify-content:center;margin-top:24px;">' +
           '<button type="button" class="ys-bigbtn" id="ys4-panorama-btn">🏆 過關宣言・欣賞黃石全景</button>' +
-          '<button type="button" class="ys-discbtn" id="ys4-again-btn">再玩一次</button>' +
+          '<button type="button" class="ys-discbtn" id="ys4-again-btn">🔁 再次重新挑戰本關</button>' +
         '</div></div>';
       $('#ys4-panorama-btn').addEventListener('click', function () { onAllDone(); });
       $('#ys4-again-btn').addEventListener('click', function () {
@@ -14159,6 +15145,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
         G.act2.solved = true; G.act2.sel = [3, 4, 2]; G.act2.pressure = 0;
         G.act3.qIdx = 6; G.act3.holesDone = true; G.act3.aligned = true; G.act3.projected = true;
         G.act3.disc = ['pine', 'flame', 'wave']; G.act3.flipped = true;
+        G.act3.taskWrong = [0, 0, 0, 0, 0, 0]; G.act3.freezeUntil = [0, 0, 0, 0, 0, 0];
         [25, 98, 144, 27, 72, 20].forEach(function (n) { G.act3.punched[n] = true; });
         playSFX('success'); persist(true); renderAll();
       }
@@ -14183,7 +15170,7 @@ body.reduced-motion .ambient-canvas, body.reduced-motion .ambient-particles{ dis
 // 階段一：解八塊石碑背面一元二次方程式，依兩根正負奇偶判卦位；
 // 階段二：翻面露出極座標迷宮，轉正出口後貼入（點選或拖曳）組大迷宮；
 // 階段三：沿真實通道探路，依規則篩字拼英文數字，逆時針讀碼 59438377。
-// 提示 1 進入本關滿 2 分鐘解鎖、提示 2/3 完成小任務、最終提示分段解說。
+// 每題提示 1 依教師設定等待後解鎖、提示 2/3 完成小任務、最終提示分段解說。
 // 關卡故事面板、教師閘門、進度碼、背景音樂 Dark Temple Trap、天壇八卦城
 // 全景與過關宣言皆由主程式提供，三階段直接渲染在本關版面內，不嵌入整頁。
 // 狀態存入 puzzleStates[5].bg5Game，進度碼可跨裝置接關。
@@ -14319,7 +15306,7 @@ return {
 stage:1, selectedShard:null, shards:shards,
 placedBySector:{}, sectorPlacedShard:{}, solvedSectors:{},
 mazeWalks:{}, mazePicked:{}, flexMode:false,
-startTime:Date.now(), hintsUnlocked:{}, hintTopic:0,
+startTime:Date.now(), hintsUnlocked:{}, hintStartedAt:{}, hintTopic:0, hintFreeze:{wrong:0,until:0},
 prevClue:"", finalCode:"", convCode:"", converged:false, solvedAll:false
 };
 }
@@ -14357,12 +15344,13 @@ st.rot = ((Number(r.rot) || 0) % 360 + 360) % 360;
 }
 });
 }
-["placedBySector","sectorPlacedShard","solvedSectors","mazeWalks","mazePicked","hintsUnlocked"].forEach(function (k) {
+["placedBySector","sectorPlacedShard","solvedSectors","mazeWalks","mazePicked","hintsUnlocked","hintStartedAt"].forEach(function (k) {
 if (raw[k] && typeof raw[k] === "object") g[k] = raw[k];
 });
 g.flexMode =!!raw.flexMode;
 g.startTime = Number(raw.startTime) || g.startTime;
 g.hintTopic = Math.max(0, Math.min(9, Number(raw.hintTopic) || 0));
+g.hintFreeze = freezeGateNorm(raw.hintFreeze);
 g.prevClue = String(raw.prevClue || "");
 g.finalCode = String(raw.finalCode || "");
 g.convCode = String(raw.convCode || "");
@@ -14444,7 +15432,7 @@ extraHtml:
 '</div>' +
 '<section class="bg5-panel bg5-hint-panel">' +
 '<div class="bg5-panel-head"><h3>📡 總部無線電・分級提示</h3>' +
-'<span class="bg5-subnote">提示 1 兩分鐘後解鎖；提示 2、3 完成小任務；最終提示分段解說</span></div>' +
+'<span class="bg5-subnote" id="bg5-hintRule">提示 1 依教師設定等待後解鎖；提示 2、3 完成小任務；最終提示分段解說</span></div>' +
 '<div class="bg5-hint-btns">' +
 '<select id="bg5-hintTopicSel" class="bg5-hint-sel" aria-label="選擇提示主題">' +
 HINT_TOPICS.map(function (t, i) { return '<option value="' + i + '">' + escapeHtml(t.label) + '</option>';}).join("") +
@@ -14508,10 +15496,16 @@ var el = $(id); if (!el) return;
 el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
 }
 
-    /* ---------- 提示：提示 1 兩分鐘後、提示 2/3 小任務、最終分段解說 ---------- */
-    var HINT1_WAIT = 120;
-    function hint1Remaining() {
-      return Math.max(0, HINT1_WAIT - Math.floor((Date.now() - G.startTime) / 1000));
+    /* ---------- 提示：每題獨立計時；提示 1 依教師設定等待（預設 2 分鐘）、
+       提示 2/3 依序完成小任務、最終提示分段解說 ---------- */
+    function ensureHintTopicStarted(topic) {
+      if (!G.hintStartedAt || typeof G.hintStartedAt !== "object") G.hintStartedAt = {};
+      if (!Number(G.hintStartedAt[topic])) G.hintStartedAt[topic] = Date.now();
+      return G.hintStartedAt[topic];
+    }
+    function hint1Remaining(topic) {
+      var startedAt = ensureHintTopicStarted(topic);
+      return Math.max(0, Math.ceil((startedAt + hintWaitMs() - Date.now()) / 1000));
     }
     function hintUnlocked(topic, n) {
       return !!(G.hintsUnlocked[topic] && G.hintsUnlocked[topic][n - 1]);
@@ -14519,16 +15513,30 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
     function refreshHintBtns() {
       var b1 = $("hBtn1"); if (!b1) return;
       var topic = G.hintTopic;
+      ensureHintTopicStarted(topic);
+      var rule = $("hintRule");
+      if (rule) {
+        rule.textContent = "提示 1：" + (hintWaitMs() === 0 ? "立即解鎖" :
+          "進入本題 " + hintWaitLabel() + "後解鎖") +
+          "；提示 2、3 依序完成小任務；最終提示分段解說";
+      }
       if (teacherMode || hintUnlocked(topic, 1)) { b1.textContent = "提示 1"; b1.disabled = false; }
       else {
-        var rem = hint1Remaining();
+        var rem = hint1Remaining(topic);
         b1.textContent = rem > 0
           ? "提示 1（" + Math.floor(rem / 60) + ":" + String(rem % 60).padStart(2, "0") + " 後解鎖）"
           : "提示 1";
         b1.disabled = rem > 0;
       }
-      $("hBtn2").textContent = (teacherMode || hintUnlocked(topic, 2)) ? "提示 2" : "提示 2（小任務解鎖）";
-      $("hBtn3").textContent = (teacherMode || hintUnlocked(topic, 3)) ? "提示 3・分段解說" : "提示 3（小任務解鎖）";
+      var b2 = $("hBtn2"), b3 = $("hBtn3");
+      b2.textContent = hintUnlocked(topic, 2) ? "提示 2" :
+        (teacherMode ? "提示 2（教師直接解鎖）" :
+          (!hintUnlocked(topic, 1) ? "提示 2（先解鎖提示 1）" : "提示 2（小任務解鎖）"));
+      b2.disabled = !teacherMode && !hintUnlocked(topic, 1) && !hintUnlocked(topic, 2);
+      b3.textContent = hintUnlocked(topic, 3) ? "提示 3・分段解說" :
+        (teacherMode ? "提示 3（教師直接解鎖）" :
+          (!hintUnlocked(topic, 2) ? "提示 3（先解鎖提示 2）" : "提示 3（小任務解鎖）"));
+      b3.disabled = !teacherMode && !hintUnlocked(topic, 2) && !hintUnlocked(topic, 3);
     }
     function showHintText(topic, n) {
       var t = HINT_TOPICS[topic];
@@ -14543,41 +15551,87 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       var slot = $("hintTaskSlot");
       if (!hintTask) { slot.innerHTML = ""; return; }
       var t = HINT_TASKS[hintTask.topic][hintTask.level - 2];
-      slot.innerHTML = '<div class="bg5-taskbox"><span class="bg5-tlabel">小任務</span>答對才能拿到提示 ' +
-        hintTask.level + '。<div style="margin-top:8px;font-weight:700;">' + escapeHtml(t.q) + '</div>' +
+      if (freezeGateExpired(G.hintFreeze)) hintTask.msg = "❄ 凍結解除，連續錯誤已歸零。先想清楚再作答。";
+      var hintFrozen = freezeGateFrozen(G.hintFreeze);
+      slot.innerHTML = '<div class="bg5-taskbox" style="position:relative;"><span class="bg5-tlabel">小任務</span>答對才能拿到提示 ' +
+        hintTask.level + '。連續答錯 3 次將暫時凍結 2 分鐘。<div style="margin-top:8px;font-weight:700;">' + escapeHtml(t.q) + '</div>' +
         '<div class="bg5-opts">' + t.opts.map(function (o, oi) {
-          return '<button type="button" class="bg5-optbtn" data-oi="' + oi + '">' + escapeHtml(o) + '</button>';
-        }).join("") + '</div><div class="bg5-taskmsg" role="status">' + escapeHtml(hintTask.msg || "") + '</div></div>';
+          return '<button type="button" class="bg5-optbtn" data-oi="' + oi + '"' + (hintFrozen ? ' disabled' : '') + '>' + escapeHtml(o) + '</button>';
+        }).join("") + '</div>' +
+        (teacherMode ? '<div style="margin-top:10px;"><button type="button" class="bg5-btn sm" id="bg5-task-teacher-unlock">👩‍🏫 教師直接解鎖提示</button></div>' : '') +
+        '<div class="bg5-taskmsg" role="status">' + escapeHtml(hintTask.msg || "") + '</div>' +
+        (hintFrozen ? freezeGateHtml(G.hintFreeze, '提示小任務', teacherMode, '請利用這段時間先在紙上算出小任務的答案，再作答。') : '') +
+        '</div>';
       Array.prototype.forEach.call(slot.querySelectorAll(".bg5-optbtn"), function (b) {
         b.addEventListener("click", function () {
+          if (freezeGateFrozen(G.hintFreeze)) return;
           if (Number(b.getAttribute("data-oi")) === t.ans) {
             var topic = hintTask.topic, level = hintTask.level;
+            freezeGateReset(G.hintFreeze);
             if (!G.hintsUnlocked[topic]) G.hintsUnlocked[topic] = [false, false, false];
             G.hintsUnlocked[topic][level - 1] = true;
             if (level === 3) G.hintsUnlocked[topic][1] = true;
             hintTask = null;
             playSFX("chime"); persist(true); renderHintTask(); refreshHintBtns();
             showHintText(topic, level);
+          } else if (freezeGateError(G.hintFreeze)) {
+            hintTask.msg = "❄ 提示小任務連續錯誤 3 次，暫時凍結 2 分鐘。請勿直接隨意猜測答案——先計算，再作答。";
+            playSFX("error"); persist(true); renderHintTask();
           } else {
-            hintTask.msg = "不對，再想想。"; playSFX("error"); renderHintTask();
+            hintTask.msg = "不對，再想想。" + freezeGateWarn(G.hintFreeze);
+            playSFX("error"); persist(true); renderHintTask();
           }
         });
+      });
+      var teacherUnlockBtn = slot.querySelector("#bg5-task-teacher-unlock");
+      if (teacherUnlockBtn) teacherUnlockBtn.addEventListener("click", function () {
+        if (!teacherMode || !hintTask) return;
+        var topic = hintTask.topic, level = hintTask.level;
+        freezeGateReset(G.hintFreeze);
+        if (!G.hintsUnlocked[topic]) G.hintsUnlocked[topic] = [false, false, false];
+        G.hintsUnlocked[topic][level - 1] = true;
+        if (level === 3) G.hintsUnlocked[topic][1] = true;
+        hintTask = null;
+        playSFX("unlock"); persist(true); renderHintTask(); refreshHintBtns();
+        showHintText(topic, level);
+      });
+      freezeGateBind(slot, G.hintFreeze, {
+        onExpire: function () {
+          if (hintTask) hintTask.msg = "❄ 凍結解除，連續錯誤已歸零。先想清楚再作答。";
+          persist(true); renderHintTask();
+        },
+        onTeacher: function () {
+          if (hintTask) hintTask.msg = "👩‍🏫 教師已解除凍結，連續錯誤歸零。";
+          persist(true); renderHintTask();
+        }
       });
     }
     function requestHint(n) {
       var topic = G.hintTopic;
-      if (teacherMode || hintUnlocked(topic, n)) {
+      ensureHintTopicStarted(topic);
+      if (hintUnlocked(topic, n)) {
         hintTask = null; renderHintTask(); showHintText(topic, n); playSFX("click"); return;
       }
+      if (teacherMode) {
+        if (!G.hintsUnlocked[topic]) G.hintsUnlocked[topic] = [false, false, false];
+        for (var i = 0; i < n; i++) G.hintsUnlocked[topic][i] = true;
+        freezeGateReset(G.hintFreeze);
+        hintTask = null; persist(true); renderHintTask(); refreshHintBtns();
+        showHintText(topic, n); playSFX("unlock"); return;
+      }
       if (n === 1) {
-        if (hint1Remaining() > 0) {
-          $("hintBox").innerHTML = "⏳ 提示 1 尚在冷卻中，請小組先共同討論推算！";
+        if (hint1Remaining(topic) > 0) {
+          $("hintBox").innerHTML = "⏳ 提示 1 尚在等待中，請小組先共同討論推算！";
           playSFX("error"); return;
         }
         if (!G.hintsUnlocked[topic]) G.hintsUnlocked[topic] = [false, false, false];
         G.hintsUnlocked[topic][0] = true;
         persist(true); refreshHintBtns(); showHintText(topic, 1); playSFX("click");
         return;
+      }
+      if (!hintUnlocked(topic, n - 1)) {
+        $("hintBox").innerHTML = "🔒 請先依序解鎖提示 " + (n - 1) + "，再挑戰提示 " + n + " 的小任務。";
+        playSFX("error"); refreshHintBtns(); return;
       }
       hintTask = { topic: topic, level: n, msg: "" };
       playSFX("click"); renderHintTask();
@@ -15272,13 +16326,20 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
           (G.converged ? '，前四關線索亦已匯聚注入經緯儀核心' : '') +
           '。八卦密碼 <b style="color:var(--bg5-gold)">59438377</b>' +
           (elapsed ? '｜耗時 ' + escapeHtml(elapsed) : '') + '</p>' +
-        '<button type="button" class="bg5-btn primary" id="bg5-finale-btn" style="font-size:16.5px;padding:12px 26px;">🏆 過關宣言・欣賞天壇八卦城全景</button></div>' +
+        '<button type="button" class="bg5-btn primary" id="bg5-finale-btn" style="font-size:16.5px;padding:12px 26px;">🏆 過關宣言・欣賞天壇八卦城全景</button>' +
+        '<button type="button" class="bg5-btn" id="bg5-again-btn" style="margin-left:8px;">🔁 再次重新挑戰本關</button></div>' +
         '<div class="bg5-recap">' +
           '<div class="bg5-rc"><h4>階段一・背面解題</h4><p>八道一元二次方程式：展開移項、十字交乘、整體代換、配方法、去分母、平方差——兩根的正負奇偶決定卦位。</p></div>' +
           '<div class="bg5-rc"><h4>階段二・翻面組陣</h4><p>翻出正面迷宮，轉正至出口朝外，再依性質貼入對應卦位，八塊扇形嵌合成完整八卦大迷宮。</p></div>' +
           '<div class="bg5-rc"><h4>階段三・探路讀碼</h4><p>沿真實通道走出迷宮，依偶數、奇數與 3／4／9 倍數規則篩字拼出英文數字，逆時針讀碼 59438377。</p></div>' +
         '</div></div>';
       $("finale-btn").addEventListener("click", function () { renderAll(); onAllDone(); });
+      var againBtn = $("again-btn");
+      if (againBtn) againBtn.addEventListener("click", function () {
+        G = freshGame(); playSFX("click"); persist(true); renderAll();
+        var top = rootEl.querySelector(".bg5-stepper");
+        if (top && top.scrollIntoView) top.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     }
 
     function renderClueSlots() {
@@ -15345,6 +16406,7 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       hintTask = null;
       $("finalCodeIn").value = ""; $("convCodeIn").value = ""; $("prevClueIn").value = "";
       $("hintTopicSel").value = "0";
+      ensureHintTopicStarted(0);
       $("hintBox").textContent = "選擇想查詢的石碑或階段，再點選提示階段。";
       setMsg("boardMsg", "", ""); setMsg("trayMsg", "", "");
       playSFX("click"); persist(true); renderHintTask(); renderAll();
@@ -15399,6 +16461,7 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
 
     $("hintTopicSel").addEventListener("change", function () {
       G.hintTopic = +this.value;
+      ensureHintTopicStarted(G.hintTopic); // 第一次選到該題才起算
       hintTask = null; renderHintTask(); refreshHintBtns(); persist(true);
     });
     $all("[data-h]").forEach(function (b) {
@@ -15439,6 +16502,7 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
 
     /* ---------- 初始化與計時 ---------- */
     $("hintTopicSel").value = String(G.hintTopic);
+    ensureHintTopicStarted(G.hintTopic);
     $("finalCodeIn").value = G.finalCode || "";
     $("convCodeIn").value = G.convCode || "";
     $("prevClueIn").value = G.prevClue || "";
@@ -15478,12 +16542,102 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
     }
     if (typeof st.teacherMode !== 'boolean') st.teacherMode = false;
     if (!teacherSessionAuthed()) st.teacherMode = false;
+    if (!st.__localHints && state && state.puzzleData && state.puzzleData.localHints) {
+      st.__localHints = state.puzzleData.localHints;
+    }
+    if (!st.__localHintSelections && state && state.puzzleData && state.puzzleData.localHintSelections) {
+      st.__localHintSelections = state.puzzleData.localHintSelections;
+    }
+    function persistS6Hints() {
+      if (callbacks && typeof callbacks.onStateChange === 'function') {
+        callbacks.onStateChange({
+          localHints: st.__localHints || {},
+          localHintSelections: st.__localHintSelections || {}
+        });
+      }
+    }
+    var S6_HINT_TOPICS = [
+      {
+        id: 'philosopher', label: '哲人之碑',
+        hints: [
+          '方程式每一項都有 x，先提出公因式 x，不要急著展開。',
+          '(1/4)x²－x＝x((1/4)x－1)，所以一根是 0，另一根由 (1/4)x－1＝0 求得。',
+          '<ol><li>x((1/4)x－1)＝0，得 x＝0 或 x＝4。</li><li>兩根 a、b 為 0、4。</li><li>|a＋b|＝|0＋4|＝4，填入哲人之碑答案。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：x(x－3)＝0 的兩根是？', opts: ['0、3', '0、-3', '3、-3', '只有 3'], ans: 0 },
+          3: { type: 'choice', q: '守門小任務：|0＋4|＝？', opts: ['-4', '0', '4', '8'], ans: 2 }
+        }
+      },
+      {
+        id: 'musician', label: '樂師之碑',
+        hints: [
+          '題目問兩根之積，可用韋達定理：ax²＋bx＋c＝0 的兩根之積是 c/a。',
+          '2x²＋5x－12＝0 中 a＝2、c＝-12，所以 a×b＝-12/2＝-6；最後還要取絕對值。',
+          '<ol><li>因式分解：(2x－3)(x＋4)＝0，兩根為 3/2、-4。</li><li>兩根之積＝(3/2)×(-4)＝-6。</li><li>|a×b|＝6，填入樂師之碑答案。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：x²－5x＋6＝0 的兩根之積是？', opts: ['-5', '5', '6', '-6'], ans: 2 },
+          3: { type: 'choice', q: '守門小任務：|-6|＝？', opts: ['-6', '0', '6', '12'], ans: 2 }
+        }
+      },
+      {
+        id: 'warrior', label: '武者之碑',
+        hints: [
+          '先把 -12 移到右邊，讓左邊只剩下完全平方 (2x－5)²。',
+          '(2x－5)²＝49，開平方時要記得正負兩個可能：2x－5＝7 或 2x－5＝-7。',
+          '<ol><li>(2x－5)²＝49，得 2x－5＝±7。</li><li>兩根為 x＝6、x＝-1。</li><li>|a＋b|＝|6＋(-1)|＝5，填入武者之碑答案。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：(x－1)²＝9 的兩根是？', opts: ['4、-2', '3、-3', '4、2', '10、-8'], ans: 0 },
+          3: { type: 'choice', q: '守門小任務：|6＋(-1)|＝？', opts: ['7', '5', '-5', '1'], ans: 1 }
+        }
+      },
+      {
+        id: 'poet', label: '詩人之碑',
+        hints: [
+          '設長為 L 公尺，寬比長少 6 公尺，所以寬是 L－6；用長×寬＝面積列式。',
+          'L(L－6)＝40，整理成 L²－6L－40＝0，再找乘積 -40、和 -6 的兩個數因式分解。',
+          '<ol><li>L(L－6)＝40 ⇒ L²－6L－40＝0。</li><li>(L－10)(L＋4)＝0，得 L＝10 或 L＝-4。</li><li>長度不能為負，所以長為 10 公尺。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：長 L、寬 L－6 的長方形面積是？', opts: ['L＋(L－6)', 'L(L－6)', '2L－6', 'L²－6'], ans: 1 },
+          3: { type: 'choice', q: '守門小任務：(L－10)(L＋4)＝0 的正根是？', opts: ['-4', '4', '10', '-10'], ans: 2 }
+        }
+      },
+      {
+        id: 'shepherd', label: '牧者之碑',
+        hints: [
+          '設增加 x 人，總人數是 40＋x，每人費用是 6400－80x；先列總收入方程式。',
+          '(40＋x)(6400－80x)＝288000。兩邊同除以 80，可化簡為 (40＋x)(80－x)＝3600。',
+          '<ol><li>(40＋x)(80－x)＝3600，展開整理得 -x²＋40x－400＝0。</li><li>同乘 -1：x²－40x＋400＝0，也就是 (x－20)²＝0。</li><li>x＝20，增加 20 人時總收入為 288000 元。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：增加 x 人後，每人費用是？', opts: ['6400＋80x', '6400－80x', '80x－6400', '6400x－80'], ans: 1 },
+          3: { type: 'choice', q: '守門小任務：(x－20)²＝0 的解是？', opts: ['-20', '0', '20', '40'], ans: 2 }
+        }
+      },
+      {
+        id: 'weaving', label: '二進位編織',
+        hints: [
+          '先把五座石碑答案由小到大排序，布條順序必須跟著答案順序，不是出土順序。',
+          '二進位欄位由左到右是 16、8、4、2、1；每個答案拆成這些數的和，有用到就填 1，沒用到填 0。',
+          '<ol><li>答案由小到大：哲人 4、武者 5、樂師 6、詩人 10、牧者 20。</li><li>二進位依序：00100、00101、00110、01010、10100。</li><li>布條依哲人、武者、樂師、詩人、牧者排列，1 顯示布條字、0 顯示黃金布巾字，讀出完整預言後送出。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：10 用 16、8、4、2、1 表示為？', opts: ['01010', '00110', '10100', '01001'], ans: 0 },
+          3: { type: 'choice', q: '守門小任務：20 用 16、8、4、2、1 表示為？', opts: ['01010', '10010', '10100', '00101'], ans: 2 }
+        }
+      }
+    ];
 
     function steleById(id) {
       return main.steles.find(function (x) { return x.id === id; }) || main.steles[0];
     }
 
     function render() {
+      var preservedHintHost = container.querySelector('#s6-local-hints');
+      if (preservedHintHost) preservedHintHost.remove();
       // 五座石碑（出土順序：哲人、樂師、武者、詩人、牧者）
       var stelesHtml = main.steles.map(function (stele) {
         return '<div class="bit-toggle-row">' +
@@ -15558,7 +16712,16 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
           '</div>' +
         '</div>' +
         '<div id="s6-feedback" class="feedback-banner hidden"></div>' +
+        '<div id="s6-local-hints"></div>' +
       '</div>';
+      attachPreservedLocalHints(container.querySelector('#s6-local-hints'), preservedHintHost, {
+        title: '本題提示',
+        topics: S6_HINT_TOPICS,
+        stateRoot: st,
+        selectionKey: 'stage6',
+        teacherMode: function () { return !!st.teacherMode; },
+        onPersist: persistS6Hints
+      });
 
       bindTeacherBar(container, stage, callbacks, {
         isOn: function () { return !!st.teacherMode; },
@@ -15641,6 +16804,73 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
     });
     if (typeof st.teacherMode !== 'boolean') st.teacherMode = false;
     if (!teacherSessionAuthed()) st.teacherMode = false;
+    if (!st.__localHints && state && state.puzzleData && state.puzzleData.localHints) {
+      st.__localHints = state.puzzleData.localHints;
+    }
+    if (!st.__localHintSelections && state && state.puzzleData && state.puzzleData.localHintSelections) {
+      st.__localHintSelections = state.puzzleData.localHintSelections;
+    }
+    function persistS7Hints() {
+      if (callbacks && typeof callbacks.onStateChange === 'function') {
+        callbacks.onStateChange({
+          localHints: st.__localHints || {},
+          localHintSelections: st.__localHintSelections || {}
+        });
+      }
+    }
+    var S7_YEAR_TASKS = {
+      2015: [
+        { type: 'choice', q: '守門小任務：16－10＝？', opts: ['4', '6', '8', '26'], ans: 1 },
+        { type: 'choice', q: '守門小任務：累積次數要換成單年次數，應該用？', opts: ['當年累積－前一年累積', '當年累積＋前一年累積', '當年累積×2', '前一年累積－當年累積'], ans: 0 }
+      ],
+      2016: [
+        { type: 'choice', q: '守門小任務：24－16＝？', opts: ['6', '8', '10', '40'], ans: 1 },
+        { type: 'choice', q: '守門小任務：若累積次數由 16 增至 24，單年增加多少？', opts: ['8', '16', '24', '40'], ans: 0 }
+      ],
+      2017: [
+        { type: 'choice', q: '守門小任務：30－24＝？', opts: ['4', '6', '8', '54'], ans: 1 },
+        { type: 'choice', q: '守門小任務：單年次數 6，蟒蛇箭頭應對齊長條圖的？', opts: ['4 萬', '6 萬', '8 萬', '30 萬'], ans: 1 }
+      ],
+      2018: [
+        { type: 'choice', q: '守門小任務：34－30＝？', opts: ['2', '4', '6', '64'], ans: 1 },
+        { type: 'choice', q: '守門小任務：紅色警戒區是下列哪個範圍？', opts: ['0～1 萬', '1～2 萬', '2～3 萬', '4～5 萬'], ans: 1 }
+      ],
+      2019: [
+        { type: 'choice', q: '守門小任務：42－34＝？', opts: ['6', '8', '10', '76'], ans: 1 },
+        { type: 'choice', q: '守門小任務：若蟒蛇高度是 8 萬，箭頭應對齊？', opts: ['6 萬', '8 萬', '34 萬', '42 萬'], ans: 1 }
+      ]
+    };
+    var S7_HINT_TOPICS = main.snakes.map(function (snake, idx) {
+      var current = main.cumulativeData[idx + 2];
+      var previous = main.cumulativeData[idx + 1];
+      return {
+        id: 'year-' + snake.year,
+        label: snake.year + ' 年・' + snake.name,
+        hints: [
+          '折線圖給的是累積次數；' + snake.year + ' 年單年次數要用 ' + snake.year +
+            ' 年累積減去 ' + previous.year + ' 年累積。',
+          '列式：' + current.cumulative + '－' + previous.cumulative +
+            '，算出的結果就是 ' + snake.name + ' 要對齊的長條圖高度。',
+          '<ol><li>' + snake.year + ' 年單年次數＝' + current.cumulative + '－' +
+            previous.cumulative + '＝' + snake.expectedHeight + ' 萬次。</li><li>把' + snake.name +
+            '箭頭調到 ' + snake.expectedHeight + ' 萬。</li><li>觀察落在紅色警戒區（1～2 萬）的符號 ' +
+            snake.redZoneSymbol + '，再到轉譯表查對應字母。</li></ol>'
+        ],
+        tasks: { 2: S7_YEAR_TASKS[snake.year][0], 3: S7_YEAR_TASKS[snake.year][1] }
+      };
+    }).concat([{
+      id: 'decode',
+      label: '符號轉譯與單字',
+      hints: [
+        '5×5 轉譯表不是隨機排列；先看已給出的 b、i、y 分別在第幾格，想想英文字母順序。',
+        '轉譯表依 a 到 y 由左而右、由上而下排列；把五條蟒蛇紅色區符號依 2015→2019 年順序查表。',
+        '<ol><li>五個紅色區符號依年份是 €、Φ、ё、ξ、Я。</li><li>依 a～y 順序查表，依序得到 v、a、l、u、e。</li><li>拼成單字 value，輸入後驗證雨林密碼。</li></ol>'
+      ],
+      tasks: {
+        2: { type: 'choice', q: '守門小任務：5×5 表依 a～y 排列，第 2 列第 4 格是？', opts: ['h', 'i', 'j', 'n'], ans: 1 },
+        3: { type: 'choice', q: '守門小任務：第 5 列第 2 格的字母是？', opts: ['u', 'v', 'w', 'x'], ans: 1 }
+      }
+    }]);
 
     function buildCumulativeSvg() {
       var w = 480, h = 150, padL = 38, padR = 16, padT = 18, padB = 26;
@@ -15664,6 +16894,8 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
     }
 
     function render() {
+      var preservedHintHost = container.querySelector('#s7-local-hints');
+      if (preservedHintHost) preservedHintHost.remove();
       var barsHtml = main.snakes.map(function (sn, idx) {
         var hVal = st.heights[idx];
         var pct = (hVal / 10) * 100;
@@ -15731,7 +16963,16 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
           '</div>' +
         '</div>' +
         '<div id="s7-feedback" class="feedback-banner hidden"></div>' +
+        '<div id="s7-local-hints"></div>' +
       '</div>';
+      attachPreservedLocalHints(container.querySelector('#s7-local-hints'), preservedHintHost, {
+        title: '本題提示',
+        topics: S7_HINT_TOPICS,
+        stateRoot: st,
+        selectionKey: 'stage7',
+        teacherMode: function () { return !!st.teacherMode; },
+        onPersist: persistS7Hints
+      });
 
       bindTeacherBar(container, stage, callbacks, {
         isOn: function () { return !!st.teacherMode; },
@@ -15787,6 +17028,120 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
     }
 
     var isDone = state && state.extensionSolved;
+    var extHintRoot = stageStates['ext-' + stage.id] || (stageStates['ext-' + stage.id] = {});
+    if (!extHintRoot.__localHints && state && state.puzzleData && state.puzzleData.localHints) {
+      extHintRoot.__localHints = state.puzzleData.localHints;
+    }
+    if (!extHintRoot.__localHintSelections && state && state.puzzleData && state.puzzleData.localHintSelections) {
+      extHintRoot.__localHintSelections = state.puzzleData.localHintSelections;
+    }
+    function persistExtHints() {
+      if (callbacks && typeof callbacks.onStateChange === 'function') {
+        callbacks.onStateChange({
+          localHints: extHintRoot.__localHints || {},
+          localHintSelections: extHintRoot.__localHintSelections || {}
+        });
+      }
+    }
+    var EXT_HINT_TOPICS = {
+      1: {
+        id: 'ext-1', label: '延伸挑戰：雪谷雙點距離',
+        hints: [
+          '數線距離是兩座標差的絕對值；先寫成 |-3.5－(-1)|，注意減去負數等於加上正數。',
+          '|-3.5－(-1)|＝|-3.5＋1|，先算絕對值裡面的結果，再取絕對值。',
+          '<ol><li>|-3.5－(-1)|＝|-3.5＋1|。</li><li>-3.5＋1＝-2.5。</li><li>|-2.5|＝2.5，輸入 2.5。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：-3－(-1)＝？', opts: ['-4', '-2', '2', '4'], ans: 1 },
+          3: { type: 'choice', q: '守門小任務：|-2.5|＝？', opts: ['-2.5', '0', '2.5', '5'], ans: 2 }
+        }
+      },
+      2: {
+        id: 'ext-2', label: '彩蛋秘室：三聖壇古預言',
+        hints: [
+          '先質因數分解 360＝2³×3²×5；三個分母合起來必須補齊這些質因數。',
+          '依最簡分數排他律：拉分子 6＝2×3，分母不能含 2、3；歐西里斯分子 15＝3×5，分母不能含 3、5；托特分子 10＝2×5，分母不能含 2、5。',
+          '<ol><li>拉分母取 5，歐西里斯分母取 2³＝8，托特分母取 3²＝9。</li><li>三個分數為 6/5＝1.2、15/8＝1.875、10/9≈1.11。</li><li>輝度由強到弱：歐西里斯＞拉＞托特，依此放入三個台座。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：360 的質因數分解是？', opts: ['2³×3²×5', '2²×3³×5', '2³×3×5²', '2⁴×3²×5'], ans: 0 },
+          3: { type: 'choice', q: '守門小任務：15/8 與 6/5 哪一個較大？', opts: ['15/8', '6/5', '一樣大', '無法比較'], ans: 0 }
+        }
+      },
+      3: {
+        id: 'ext-3', label: '延伸挑戰：分身之術的最少對稱次數',
+        hints: [
+          '先檢查入口與出口是否同列、同行或在同一條 45° 斜線上；若都不是，1 次對稱到不了。',
+          '找一塊方向吻合的中繼 L 石板：先以斜軸移到 (1,5)，再想用哪條水平軸到出口 (0,5)。',
+          '<ol><li>以斜軸 r－c＝1，從入口 (6,0) 移到中繼石板 (1,5)。</li><li>再以水平軸 r＝0.5，從 (1,5) 移到出口 (0,5)。</li><li>共 2 次，而且 1 次不可能，所以最少是 2 次。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：對稱軸是出發點與落點連線的？', opts: ['中垂線', '平行線', '切線', '延長線'], ans: 0 },
+          3: { type: 'choice', q: '守門小任務：若 1 次到不了、2 次可以，最少次數是？', opts: ['1', '2', '3', '4'], ans: 1 }
+        }
+      },
+      4: {
+        id: 'ext-4', label: '延伸挑戰：最簡根式',
+        hints: [
+          '把根號內的數拆出完全平方因數：300＝100×3，12＝4×3。',
+          '√300＝√100×√3，√12＝√4×√3；先分別化簡，再合併同類根式。',
+          '<ol><li>√300＝10√3。</li><li>√12＝2√3。</li><li>10√3＋2√3＝12√3，所以 a＝12。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：√49＝？', opts: ['6', '7', '8', '9'], ans: 1 },
+          3: { type: 'choice', q: '守門小任務：3√3＋2√3＝？', opts: ['5√3', '5√6', '6√3', '√15'], ans: 0 }
+        }
+      },
+      5: {
+        id: 'ext-5', label: '終極大師挑戰：八碑兩根總和',
+        hints: [
+          '可用韋達定理逐題求兩根和：x²＋px＋q＝0 的兩根和是 -p，不必逐一求根。',
+          '八題兩根和依序先算出前四題：A＝9、B＝-20、C＝10、D＝20；再算 E～H 後全部相加。',
+          '<ol><li>八題兩根和依序為 9、-20、10、20、-6、2、-2、-7。</li><li>全部相加：9－20＋10＋20－6＋2－2－7。</li><li>總和為 6。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：x²－5x＋6＝0 的兩根和是？', opts: ['-5', '5', '6', '-6'], ans: 1 },
+          3: { type: 'choice', q: '守門小任務：9－20＋10＋20＝？', opts: ['17', '19', '21', '39'], ans: 1 }
+        }
+      },
+      6: {
+        id: 'ext-6', label: '延伸挑戰：牧者之碑最高總收入',
+        hints: [
+          '每人費用公式是 6400－80x；題目已給 x＝20，直接代入即可。',
+          '先算 80×20，再用 6400 減去這個折扣金額。',
+          '<ol><li>80×20＝1600。</li><li>6400－1600＝4800。</li><li>每位團員實際付 4800 元；60×4800＝288000 元可驗算。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：80×20＝？', opts: ['160', '800', '1600', '16000'], ans: 2 },
+          3: { type: 'choice', q: '守門小任務：6400－1600＝？', opts: ['3800', '4800', '5600', '8000'], ans: 1 }
+        }
+      },
+      7: {
+        id: 'ext-7', label: '延伸挑戰：亞馬遜山火平均次數',
+        hints: [
+          '平均數＝五年間總次數÷5；總次數可用 2019 年累積減 2014 年累積。',
+          '2015～2019 年總次數＝42－10＝32 萬次，再除以 5 年。',
+          '<ol><li>五年總次數＝42－10＝32 萬次。</li><li>平均＝32÷5。</li><li>32÷5＝6.4，平均每年 6.4 萬次。</li></ol>'
+        ],
+        tasks: {
+          2: { type: 'choice', q: '守門小任務：42－10＝？', opts: ['30', '32', '40', '52'], ans: 1 },
+          3: { type: 'choice', q: '守門小任務：32÷5＝？', opts: ['6.2', '6.4', '6.5', '7.4'], ans: 1 }
+        }
+      }
+    };
+    function mountExtensionHints() {
+      var host = container.querySelector('#ext-local-hints');
+      if (!host || !EXT_HINT_TOPICS[stage.id]) return;
+      mountLocalHints(host, {
+        title: '本題提示',
+        topics: [EXT_HINT_TOPICS[stage.id]],
+        forcedTopicId: EXT_HINT_TOPICS[stage.id].id,
+        stateRoot: extHintRoot,
+        selectionKey: 'extension-' + stage.id,
+        teacherMode: function () { return teacherSessionAuthed(); },
+        onPersist: persistExtHints
+      });
+    }
     if (ext.type === 'egypt-prophecy') {
       var pSt = { ra: isDone ? '5' : '', osiris: isDone ? '8' : '', thoth: isDone ? '9' : '', order: isDone ? ['osiris', 'ra', 'thoth'] : [null, null, null], hintOpen: false };
       var GODS = [
@@ -15797,6 +17152,8 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       function pGcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = b; b = a % b; a = t; } return a || 1; }
       function pLcm(a, b) { return Math.abs(a * b) / pGcd(a, b); }
       function renderProphecy() {
+        var preservedHintHost = container.querySelector('#ext-local-hints');
+        if (preservedHintHost) preservedHintHost.remove();
         var dens = [];
         var cardsHTML = GODS.map(function (g) {
           var v = parseInt(pSt[g.key], 10);
@@ -15835,14 +17192,22 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
             '<div class="eg-panel-head" style="margin-top:12px;"><span>步驟 2｜依每昼夜輝度由最強排到最弱</span><small>最強 ① ＞ ② ＞ ③</small></div>' +
             '<div class="eg-ped-row">' + pedsHTML + '</div>' +
             '<div class="eg-btn-row" style="margin:10px 0;">' + medsHTML + '</div>' +
-            '<div class="eg-calc-note ' + (pSt.hintOpen ? 'open' : '') + '"><strong>🔮 古預言線索：</strong>① 先質因數分解 360 = 2³ × 3² × 5；② 依「最簡分數」排他律：拉(6=2×3)不能含 2,3；歐西里斯(15=3×5)不能含 3,5；托特(10=2×5)不能含 2,5！</div>' +
             '<div class="eg-btn-row">' +
               '<button type="button" id="eg-pr-clear" class="btn btn-sm btn-ghost">↩ 重填</button>' +
-              '<button type="button" id="eg-pr-hint" class="btn btn-sm btn-ghost">' + ((callbacks && typeof callbacks.getHintRemainingSec === 'function' && callbacks.getHintRemainingSec() > 0) ? '🔒 預言線索（冷卻中）' : '🔮 預言線索') + '</button>' +
               '<button type="button" id="eg-pr-verify" class="btn btn-brass">✨ 驗證古預言・領取密鑰線索</button>' +
             '</div>' +
             '<div id="ext-feedback" class="feedback-banner ' + (isDone ? 'success' : 'hidden') + '" style="margin-top:10px;">' + (isDone ? '✅ ' + escapeHtml(ext.explanation) : '') + '</div>' +
+            '<div id="ext-local-hints"></div>' +
           '</div>';
+        attachPreservedLocalHints(container.querySelector('#ext-local-hints'), preservedHintHost, {
+          title: '本題提示',
+          topics: [EXT_HINT_TOPICS[stage.id]],
+          forcedTopicId: EXT_HINT_TOPICS[stage.id].id,
+          stateRoot: extHintRoot,
+          selectionKey: 'extension-' + stage.id,
+          teacherMode: function () { return teacherSessionAuthed(); },
+          onPersist: persistExtHints
+        });
 
         container.querySelectorAll('.eg-god-input').forEach(function (inp) {
           inp.addEventListener('change', function () { pSt[inp.dataset.gkey] = inp.value; renderProphecy(); });
@@ -15858,18 +17223,6 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
         });
         container.querySelector('#eg-pr-clear').addEventListener('click', function () {
           pSt.ra = ''; pSt.osiris = ''; pSt.thoth = ''; pSt.order = [null, null, null]; renderProphecy();
-        });
-        container.querySelector('#eg-pr-hint').addEventListener('click', function () {
-          var remSec = (callbacks && typeof callbacks.getHintRemainingSec === 'function') ? callbacks.getHintRemainingSec() : 0;
-          if (remSec > 0 && !pSt.hintOpen) {
-            playSFX('error');
-            var fb0 = container.querySelector('#ext-feedback');
-            var mm = String(Math.floor(remSec / 60)).padStart(2, '0');
-            var ss = String(remSec % 60).padStart(2, '0');
-            setFeedback(fb0, 'error', '⏳ 古預言線索冷卻中！請先討論質因數分解 360，尚須等待 ' + mm + ':' + ss + '。');
-            return;
-          }
-          pSt.hintOpen = !pSt.hintOpen; renderProphecy();
         });
         container.querySelector('#eg-pr-verify').addEventListener('click', function () {
           container.querySelectorAll('.eg-god-input').forEach(function (inp) { pSt[inp.dataset.gkey] = inp.value; });
@@ -15903,7 +17256,9 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       '<div id="ext-feedback" class="feedback-banner ' + (isDone ? 'success' : 'hidden') + '">' +
         (isDone ? '✅ 已完成！' + escapeHtml(ext.explanation) : '') +
       '</div>' +
+      '<div id="ext-local-hints"></div>' +
     '</div>';
+    mountExtensionHints();
 
     var inp = container.querySelector('#ext-answer-input');
     var fb = container.querySelector('#ext-feedback');
@@ -15952,6 +17307,17 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
   }
 
   global.PuzzleUI = {
+    // 再次重新挑戰本關：清掉該關的暫存狀態（計時器一併清除），
+    // 已完成紀錄、閘門、線索由主程式保留，不受影響。
+    resetStageState: function (stageId) {
+      var st = stageStates[stageId];
+      if (st) {
+        ['hintTimer', 'bg5Timer', 'persistTimer'].forEach(function (k) {
+          if (st[k]) { clearInterval(st[k]); clearTimeout(st[k]); st[k] = null; }
+        });
+      }
+      delete stageStates[stageId];
+    },
     renderStage: renderStage,
     renderExtensionTask: function (stageId, container, state, callbacks) {
       var stage = getStageData(stageId);
@@ -15965,14 +17331,21 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
 /**
  * 《時空經緯儀：失落的古文明密鑰》— 核心應用控制器 (app.js)
  * 負責：小隊大廳、localStorage 自動存檔、跨裝置進度碼、雙模式切換、
- * 教師閘門課堂節奏控制、提示冷卻與小挑戰、探險線索筆記、教師控制台、
+ * 教師閘門課堂節奏控制、關卡內分級提示與小挑戰、探險線索筆記、教師控制台、
  * 以及與 PuzzleUI / AudioEngine / SVG_ASSETS / STORY_DATA / PUZZLES_DATA 整合。
  */
 (function (global) {
   'use strict';
 
-  var STORAGE_KEY = 'astro_escape_save_v1';
-  var SHORTCODE_STORAGE_KEY = 'astro_escape_shortcodes_v1';
+  // 版本標記：課堂討論版（通關密語由老師提供）與自學直通版（破關宣言直接顯示
+  // 下一關通關密語）是兩個分開的網頁檔案、各自打包，不在同一頁切換。
+  // 本檔為課堂討論版；自學直通版檔案僅此標記不同，其餘機關完全相同。
+  var GAME_VERSION = 'self'; // 'classroom' | 'self'
+  var IS_SELF_VERSION = GAME_VERSION === 'self';
+  global.__GAME_VERSION = GAME_VERSION;
+  var STORAGE_KEY = IS_SELF_VERSION ? 'astro_escape_save_v1_self' : 'astro_escape_save_v1';
+  var SHORTCODE_STORAGE_KEY = IS_SELF_VERSION ? 'astro_escape_shortcodes_v1_self' : 'astro_escape_shortcodes_v1';
+  var HINT_WAIT_STORAGE_KEY = STORAGE_KEY + ':hint-wait-minutes';
   /* 教師 PIN 僅以雜湊比對，不以明文出現在頁面或程式中（純前端閘門仍屬課堂控場用途） */
   function isTeacherPin(v){ var t=String(v||'').trim().toLowerCase(), h=0x811c9dc5;
     for(var i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; }
@@ -16007,8 +17380,9 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       unlockedStages: { 1: true }, // { 1: true, 2: true, ... }
       solvedExtensions: {}, // { 1: true, ... }
       collectedClues: [], // ['clue-1', ...]
-      stageStartTimes: {}, // { 1: timestampMs }
-      advancedHintsUnlocked: {}, // { 1: true, ... }
+      stageStartTimes: {}, // 舊版相容欄位（提示已改為各題獨立計時，不再使用）
+      advancedHintsUnlocked: {}, // 舊版相容欄位（上方全域提示已移除）
+      miniTaskFreeze: {}, // 舊版相容欄位（提示小任務凍結改存各關卡內）
       puzzleStates: {}, // { 1: { ... }, ... }
       shortCode: ''
     };
@@ -16016,7 +17390,6 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
 
   var state = createDefaultState();
   var teacherAuthed = false;
-  var hintTickInterval = null;
   var scenicMode = false;
   var activeFinaleStageId = null;
   var lastFinaleOpenedAt = 0;
@@ -16031,7 +17404,6 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       'astrolabe-progress', 'stage-badge', 'header-team-name',
       'btn-mode-toggle', 'mode-toggle-icon', 'mode-toggle-label',
       'btn-clue-journal', 'clue-count-badge',
-      'btn-hint', 'hint-timer-badge',
       'btn-padlet', 'btn-save-code',
       'btn-audio-toggle', 'audio-icon', 'input-volume',
       'btn-music-popover', 'music-eq-bars', 'music-now-playing',
@@ -16045,23 +17417,21 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       'lobby-form', 'input-team-name', 'btn-open-import', 'btn-lobby-mode-switch',
       'screen-game', 'stage-era-tag', 'stage-title', 'btn-toggle-story', 'stage-story-text',
       'padlet-prompt-banner', 'padlet-stage-prompt', 'btn-footer-padlet',
+      'version-badge', 'flow-step3-title', 'flow-step3-text', 'flow-step4-title', 'flow-step4-text',
       'gate-lock-bar', 'gate-status-icon', 'gate-status-text',
-      'btn-open-gate', 'btn-next-stage-direct',
+      'btn-open-gate', 'btn-next-stage-direct', 'btn-replay-stage',
+      'gate-modal-title', 'gate-modal-desc', 'gate-modal-label',
       'tab-main-challenge', 'tab-extension-task', 'puzzle-container',
       'screen-victory', 'victory-emblem', 'victory-title', 'victory-epilogue', 'victory-summary',
       'btn-continue-bonus', 'btn-back-lobby',
       // Modals
-      'modal-hint', 'hint-state-cooldown', 'hint-countdown-display',
-      'hint-state-preliminary', 'hint-preliminary-text', 'hint-minitask-block',
-      'minitask-questions', 'minitask-feedback', 'btn-submit-minitask',
-      'hint-advanced-block', 'hint-advanced-text',
       'modal-gate', 'gate-form', 'input-gate-passcode', 'gate-feedback',
       'modal-journal', 'journal-clues-list',
       'modal-save-code', 'export-short-code', 'export-base64-code',
       'btn-copy-code', 'copy-feedback', 'import-code-input', 'import-feedback', 'btn-import-code',
       'modal-teacher', 'teacher-auth-view', 'teacher-pin-form', 'input-teacher-pin', 'teacher-pin-feedback',
       'teacher-dashboard-view', 'teacher-stage-buttons', 'chk-bonus-stages',
-      'select-hint-cooldown', 'input-padlet-url', 'btn-save-padlet',
+      'select-hint-cooldown', 'input-hint-cooldown-custom', 'hint-cooldown-current', 'input-padlet-url', 'btn-save-padlet',
       'btn-teacher-unlock-gate', 'btn-teacher-reset', 'teacher-solutions-list',
       'modal-padlet', 'padlet-url-display', 'padlet-qr-container', 'padlet-open-link',
       'btn-scenic-toggle', 'scenic-toggle-icon', 'scenic-toggle-label',
@@ -16069,9 +17439,9 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       'finale-cinema-overlay', 'finale-seal-badge', 'finale-stage-title', 'finale-stage-sub',
       'finale-symphony-wrap', 'finale-mvt-pills', 'finale-mini-wave',
       'finale-prog-fill', 'finale-bar-label',
-      'finale-decl-kicker', 'finale-decl-body', 'finale-decl-meta',
+      'finale-decl-kicker', 'finale-decl-body', 'finale-decl-meta', 'finale-next-passcode',
       'btn-finale-replay-music', 'btn-finale-go-ext', 'btn-finale-open-gate', 'btn-finale-close',
-      'btn-finale-panorama', 'btn-finale-panorama-back'
+      'btn-finale-panorama', 'btn-finale-panorama-back', 'btn-finale-replay-stage'
     ];
     ids.forEach(function (id) {
       el[id] = document.getElementById(id);
@@ -16105,7 +17475,49 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
     return decodeURIComponent(escape(atob(b64)));
   }
 
+  function normalizeHintWaitMinutes(value) {
+    var minutes = Number(value);
+    if (!isFinite(minutes)) return 2;
+    minutes = Math.max(0, Math.min(30, minutes));
+    return Math.round(minutes * 2) / 2;
+  }
+  function hintWaitMinutesLabel(minutes) {
+    minutes = normalizeHintWaitMinutes(minutes);
+    if (minutes === 0) return '立即開放';
+    return String(minutes).replace(/\.0$/, '') + ' 分鐘';
+  }
+  function syncHintWaitSetting(persistLocal) {
+    state.hintCooldownMinutes = normalizeHintWaitMinutes(state.hintCooldownMinutes);
+    global.__mathHintWaitMs = state.hintCooldownMinutes * 60000;
+    if (persistLocal) {
+      try { localStorage.setItem(HINT_WAIT_STORAGE_KEY, String(state.hintCooldownMinutes)); } catch (e) {}
+    }
+    var select = el['select-hint-cooldown'];
+    var custom = el['input-hint-cooldown-custom'];
+    var current = el['hint-cooldown-current'];
+    var preset = [0, 1, 2, 3, 5].indexOf(state.hintCooldownMinutes) !== -1;
+    if (select) select.value = preset ? String(state.hintCooldownMinutes) : 'custom';
+    if (custom) custom.value = String(state.hintCooldownMinutes);
+    if (current) current.textContent = '目前：' + hintWaitMinutesLabel(state.hintCooldownMinutes);
+    return state.hintCooldownMinutes;
+  }
+  function loadHintWaitSetting() {
+    try {
+      var raw = localStorage.getItem(HINT_WAIT_STORAGE_KEY);
+      if (raw !== null && raw !== '') {
+        state.hintCooldownMinutes = normalizeHintWaitMinutes(raw);
+      } else {
+        var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (saved && saved.hintCooldownMinutes !== undefined) {
+          state.hintCooldownMinutes = normalizeHintWaitMinutes(saved.hintCooldownMinutes);
+        }
+      }
+    } catch (e) {}
+    syncHintWaitSetting(false);
+  }
+
   function saveState() {
+    syncHintWaitSetting(false);
     if (!state.teamName) return;
     if (!state.shortCode) {
       state.shortCode = generateShortCode(state.teamName);
@@ -16163,6 +17575,7 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       collectedClues: state.collectedClues,
       stageStartTimes: state.stageStartTimes,
       advancedHintsUnlocked: state.advancedHintsUnlocked,
+      miniTaskFreeze: state.miniTaskFreeze,
       puzzleStates: state.puzzleStates,
       shortCode: state.shortCode || generateShortCode(state.teamName)
     };
@@ -16218,8 +17631,9 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       }
     });
     base.screen = 'game';
+    base.hintCooldownMinutes = normalizeHintWaitMinutes(base.hintCooldownMinutes);
     state = base;
-    ensureStageStartTime(state.currentStage);
+    syncHintWaitSetting(true);
     saveState();
     syncBigScreenClass();
     renderAll();
@@ -16307,28 +17721,6 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
     }
   }
 
-  function ensureStageStartTime(stageId) {
-    if (!state.stageStartTimes[stageId]) {
-      state.stageStartTimes[stageId] = Date.now();
-    }
-  }
-
-  function getRemainingHintSeconds(stageId) {
-    if (global.__mathTeacherAuthed) return 0; // 教師試玩驗證通過後提示免等待
-    var cooldownMin = Number(state.hintCooldownMinutes);
-    if (isNaN(cooldownMin) || cooldownMin <= 0) return 0;
-    var start = state.stageStartTimes[stageId] || Date.now();
-    var elapsedSec = Math.floor((Date.now() - start) / 1000);
-    var totalSec = cooldownMin * 60;
-    return Math.max(0, totalSec - elapsedSec);
-  }
-
-  function formatMMSS(totalSec) {
-    var m = Math.floor(totalSec / 60);
-    var s = totalSec % 60;
-    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-  }
-
   function getNextStageId(currentId) {
     if (currentId >= 1 && currentId <= 4) return currentId + 1;
     if (currentId === 5) return state.bonusUnlocked ? 6 : 'victory';
@@ -16348,6 +17740,26 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
   // =========================================================================
   // 畫面渲染
   // =========================================================================
+  function applyVersionTexts() {
+    document.title = IS_SELF_VERSION
+      ? '時空經緯儀：失落的古文明密鑰（自學直通版）'
+      : '時空經緯儀：失落的古文明密鑰（課堂討論版）';
+    if (el['version-badge']) {
+      el['version-badge'].textContent = IS_SELF_VERSION
+        ? '皇家探險學會機密檔案・自學直通版'
+        : '皇家探險學會機密檔案・課堂討論版';
+    }
+    if (!IS_SELF_VERSION) return;
+    if (el['flow-step3-title']) el['flow-step3-title'].textContent = '③ 延伸任務';
+    if (el['flow-step3-text']) el['flow-step3-text'].textContent = '主線完成後挑戰延伸任務，收集匯聚線索碎片。';
+    if (el['flow-step4-title']) el['flow-step4-title'].textContent = '④ 通關密語';
+    if (el['flow-step4-text']) el['flow-step4-text'].textContent = '破關宣言會直接顯示下一關通關密語，輸入後即可前往下一關；進度碼可跨裝置接關。';
+    if (el['btn-open-gate']) el['btn-open-gate'].textContent = '輸入通關密語前往下一關 ➔';
+    if (el['gate-modal-title']) el['gate-modal-title'].textContent = '🔐 通關密語驗證';
+    if (el['gate-modal-desc']) el['gate-modal-desc'].textContent = '輸入破關宣言上顯示的本關通關密語，即可開啟下一段時空通道，直接挑戰下一關。';
+    if (el['gate-modal-label']) el['gate-modal-label'].textContent = '輸入通關密語';
+  }
+
   function renderHeader() {
     var completedCount = getCompletedMainCount();
     var activeStage = state.screen === 'game' ? state.currentStage : 0;
@@ -16370,7 +17782,6 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       el['stage-badge'].textContent = storyStage
         ? '第 ' + state.currentStage + ' 關：' + storyStage.title
         : '第 ' + state.currentStage + ' 關';
-      el['btn-hint'].classList.remove('hidden');
       el['stage-progress-bar'].classList.remove('hidden');
       if (el['btn-scenic-toggle']) {
         el['btn-scenic-toggle'].classList.remove('hidden');
@@ -16378,20 +17789,17 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       }
     } else if (state.screen === 'victory') {
       el['stage-badge'].textContent = '全關卡制霸';
-      el['btn-hint'].classList.add('hidden');
       el['stage-progress-bar'].classList.remove('hidden');
       if (el['btn-scenic-toggle']) el['btn-scenic-toggle'].classList.add('hidden');
       setScenicMode(false);
     } else {
       el['stage-badge'].textContent = '大廳準備';
-      el['btn-hint'].classList.add('hidden');
       el['stage-progress-bar'].classList.add('hidden');
       if (el['btn-scenic-toggle']) el['btn-scenic-toggle'].classList.add('hidden');
       setScenicMode(false);
     }
 
     el['clue-count-badge'].textContent = state.collectedClues.length + '/4';
-    updateHintTimerDisplay();
   }
 
   function renderStagePills() {
@@ -16537,18 +17945,23 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       el['btn-next-stage-direct'].classList.add('hidden');
     } else if (!gateOpen) {
       el['gate-status-icon'].textContent = '⏳';
-      el['gate-status-text'].textContent = '主線完成！請上傳 Padlet 並向老師領取閘門通行碼';
+      el['gate-status-text'].textContent = IS_SELF_VERSION
+        ? '主線完成！破關宣言已顯示下一關通關密語，輸入後前往下一關'
+        : '主線完成！請上傳 Padlet 並向老師領取閘門通行碼';
       el['btn-open-gate'].classList.remove('hidden');
       el['btn-next-stage-direct'].classList.add('hidden');
     } else {
       el['gate-status-icon'].textContent = '🔓';
-      el['gate-status-text'].textContent = '教師閘門已開啟！';
+      el['gate-status-text'].textContent = IS_SELF_VERSION ? '通關密語已驗證，通道開啟！' : '教師閘門已開啟！';
       el['btn-open-gate'].classList.add('hidden');
       el['btn-next-stage-direct'].classList.remove('hidden');
     }
 
     if (el['btn-replay-panoramic']) {
       el['btn-replay-panoramic'].classList.toggle('hidden', !mainSolved);
+    }
+    if (el['btn-replay-stage']) {
+      el['btn-replay-stage'].classList.toggle('hidden', !mainSolved);
     }
 
     // 呼叫 PuzzleUI 渲染互動謎題
@@ -16566,9 +17979,12 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       return;
     }
 
+    var isReplaying = !!(state.puzzleStates[stageId] && state.puzzleStates[stageId].__replaying);
     var uiState = {
       activeTab: state.activeTab,
-      mainSolved: !!state.completedStages[stageId],
+      // 再次重新挑戰時，本關機關回到未完成狀態重新遊玩；
+      // 整體完成紀錄、閘門與線索保留，不影響後續進度。
+      mainSolved: !!state.completedStages[stageId] && !isReplaying,
       extensionSolved: !!state.solvedExtensions[stageId],
       collectedClues: state.collectedClues.slice(),
       puzzleData: state.puzzleStates[stageId] || {},
@@ -16576,13 +17992,14 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
     };
 
     var callbacks = {
-      getHintRemainingSec: function () {
-        return getRemainingHintSeconds(stageId);
-      },
       onMainSolved: function () {
         var newlySolved = !state.completedStages[stageId];
-        if (newlySolved) {
+        var wasReplaying = !!(state.puzzleStates[stageId] && state.puzzleStates[stageId].__replaying);
+        if (newlySolved || wasReplaying) {
           state.completedStages[stageId] = true;
+          if (state.puzzleStates[stageId]) delete state.puzzleStates[stageId].__replaying;
+          // 自學直通版：第 5 關完成後直接開放加分關，讓玩家接著挑戰下一關
+          if (IS_SELF_VERSION && stageId === 5) state.bonusUnlocked = true;
           safePlaySFX('success');
           saveState();
           renderAll();
@@ -16711,7 +18128,6 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
     state.hintCooldownMinutes = prevCooldown;
     state.padletUrl = prevPadlet;
     state.shortCode = generateShortCode(cleanName);
-    ensureStageStartTime(1);
 
     saveState();
     safePlaySFX('warp');
@@ -16731,7 +18147,6 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
     state.currentStage = stageId;
     state.activeTab = 'main';
     state.unlockedStages[stageId] = true;
-    ensureStageStartTime(stageId);
     saveState();
     if (changed) {
       safePlaySFX('warp');
@@ -16741,6 +18156,48 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       }
     }
     renderAll();
+  }
+
+  // 再次重新挑戰本關：只重置本關機關，保留完成紀錄、閘門開啟狀態、
+  // 已解鎖關卡、延伸任務與線索，讓學生回味遊戲而不影響整體進度。
+  function replayStage(stageId) {
+    if (!state.completedStages[stageId]) return;
+    closePanoramicVictory();
+    setScenicMode(false);
+    if (typeof global.cleanupStage2Modals === 'function') global.cleanupStage2Modals();
+    state.puzzleStates[stageId] = { __replaying: true };
+    if (global.PuzzleUI && typeof global.PuzzleUI.resetStageState === 'function') {
+      global.PuzzleUI.resetStageState(stageId);
+    }
+    state.screen = 'game';
+    state.currentStage = stageId;
+    state.activeTab = 'main';
+    saveState();
+    safePlaySFX('warp');
+    renderAll();
+    var container = el['puzzle-container'];
+    if (container && container.scrollIntoView) {
+      container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+  // 兩段式確認，避免誤按重置本關機關（不使用 confirm，沙盒內不可用）
+  function armReplayConfirm(btn, stageId) {
+    if (!btn) return;
+    if (btn.dataset.armed === '1') {
+      btn.dataset.armed = '';
+      btn.textContent = '🔁 再次重新挑戰本關';
+      replayStage(stageId);
+      return;
+    }
+    btn.dataset.armed = '1';
+    btn.textContent = '確定重新挑戰？再按一次（本關機關將重置）';
+    safePlaySFX('click');
+    setTimeout(function () {
+      if (btn.dataset.armed === '1') {
+        btn.dataset.armed = '';
+        btn.textContent = '🔁 再次重新挑戰本關';
+      }
+    }, 3500);
   }
 
   function advanceAfterGate() {
@@ -16754,163 +18211,6 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       state.unlockedStages[next] = true;
       goToStage(next);
     }
-  }
-
-  // =========================================================================
-  // 提示系統與倒數計時
-  // =========================================================================
-  function updateHintTimerDisplay() {
-    if (state.screen !== 'game') return;
-    var rem = getRemainingHintSeconds(state.currentStage);
-    if (rem > 0) {
-      var formatted = formatMMSS(rem);
-      el['hint-timer-badge'].textContent = ' (' + formatted + ')';
-      if (!el['modal-hint'].classList.contains('hidden')) {
-        el['hint-countdown-display'].textContent = formatted;
-      }
-    } else {
-      el['hint-timer-badge'].textContent = ' (可用)';
-      if (!el['modal-hint'].classList.contains('hidden') && !el['hint-state-cooldown'].classList.contains('hidden')) {
-        renderHintModalContent();
-      }
-    }
-    if (state.currentStage === 2) {
-      var egPyrHint = document.getElementById('eg-pyr-hint');
-      if (egPyrHint) egPyrHint.textContent = rem > 0 ? ('🔒 因數線索（' + formatMMSS(rem) + '）') : '💡 因數線索';
-      document.querySelectorAll('.eg-hint-p').forEach(function (btn) {
-        var stage = Number(btn.dataset.stage) || 0;
-        if (stage === 1) btn.textContent = '🔍 最終提示：完整計算';
-        else if (stage === 2) btn.textContent = '↩ 回到初步提示';
-        else btn.textContent = rem > 0 ? ('🔒 計算思路（初步提示）（' + formatMMSS(rem) + '）') : '📐 計算思路（初步提示）';
-      });
-      var egPrHint = document.getElementById('eg-pr-hint');
-      if (egPrHint) egPrHint.textContent = rem > 0 ? ('🔒 預言線索（' + formatMMSS(rem) + '）') : '🔮 預言線索';
-    }
-  }
-
-  function renderHintModalContent() {
-    var stageId = state.currentStage;
-    var puzzle = getPuzzleStage(stageId);
-    if (!puzzle) return;
-
-    var rem = getRemainingHintSeconds(stageId);
-    if (rem > 0) {
-      el['hint-state-cooldown'].classList.remove('hidden');
-      el['hint-state-preliminary'].classList.add('hidden');
-      el['hint-countdown-display'].textContent = formatMMSS(rem);
-      return;
-    }
-
-    el['hint-state-cooldown'].classList.add('hidden');
-    el['hint-state-preliminary'].classList.remove('hidden');
-    el['hint-preliminary-text'].textContent = puzzle.preliminaryHint || '暫無初階提示。';
-
-    var advUnlocked = !!state.advancedHintsUnlocked[stageId];
-    if (advUnlocked) {
-      el['hint-minitask-block'].classList.add('hidden');
-      el['hint-advanced-block'].classList.remove('hidden');
-      el['hint-advanced-text'].textContent = puzzle.advancedHint || '';
-      return;
-    }
-
-    el['hint-minitask-block'].classList.remove('hidden');
-    el['hint-advanced-block'].classList.add('hidden');
-    el['minitask-feedback'].classList.add('hidden');
-
-    // 渲染 2 題小挑戰
-    var qContainer = el['minitask-questions'];
-    qContainer.innerHTML = '';
-    var tasks = puzzle.miniTask || [];
-    tasks.forEach(function (item, idx) {
-      var card = document.createElement('div');
-      card.style.marginTop = '10px';
-      card.style.padding = '10px';
-      card.style.background = 'rgba(244,235,217,0.5)';
-      card.style.borderRadius = '8px';
-
-      var qTitle = document.createElement('p');
-      qTitle.style.margin = '0 0 8px';
-      qTitle.style.fontWeight = '700';
-      qTitle.textContent = '第 ' + (idx + 1) + ' 題：' + item.question;
-      card.appendChild(qTitle);
-
-      var optsWrap = document.createElement('div');
-      optsWrap.style.display = 'flex';
-      optsWrap.style.flexWrap = 'wrap';
-      optsWrap.style.gap = '8px';
-
-      (item.options || []).forEach(function (optText, optIdx) {
-        var label = document.createElement('label');
-        label.style.display = 'inline-flex';
-        label.style.alignItems = 'center';
-        label.style.gap = '6px';
-        label.style.padding = '6px 12px';
-        label.style.border = '1px solid var(--brass-border)';
-        label.style.borderRadius = '6px';
-        label.style.background = '#fff';
-        label.style.cursor = 'pointer';
-        label.style.minHeight = '44px';
-
-        var radio = document.createElement('input');
-        radio.type = 'radio';
-        radio.name = 'minitask-q-' + idx;
-        radio.value = String(optIdx);
-
-        label.appendChild(radio);
-        label.appendChild(document.createTextNode(optText));
-        optsWrap.appendChild(label);
-      });
-
-      card.appendChild(optsWrap);
-      qContainer.appendChild(card);
-    });
-  }
-
-  function submitMiniTask() {
-    var stageId = state.currentStage;
-    var puzzle = getPuzzleStage(stageId);
-    var tasks = (puzzle && puzzle.miniTask) || [];
-    var fb = el['minitask-feedback'];
-
-    if (tasks.length === 0) {
-      state.advancedHintsUnlocked[stageId] = true;
-      saveState();
-      renderHintModalContent();
-      return;
-    }
-
-    var allAnswered = true;
-    var allCorrect = true;
-    for (var i = 0; i < tasks.length; i++) {
-      var checked = document.querySelector('input[name="minitask-q-' + i + '"]:checked');
-      if (!checked) {
-        allAnswered = false;
-        break;
-      }
-      if (Number(checked.value) !== tasks[i].answerIndex) {
-        allCorrect = false;
-      }
-    }
-
-    fb.classList.remove('hidden', 'success', 'error', 'info');
-    if (!allAnswered) {
-      safePlaySFX('error');
-      fb.classList.add('error');
-      fb.textContent = '請先完成全部兩題數學小挑戰！';
-      return;
-    }
-
-    if (!allCorrect) {
-      safePlaySFX('error');
-      fb.classList.add('error');
-      fb.textContent = '有題目算錯囉，再檢查一下負數、分數或運算順序！';
-      return;
-    }
-
-    safePlaySFX('unlock');
-    state.advancedHintsUnlocked[stageId] = true;
-    saveState();
-    renderHintModalContent();
   }
 
   // =========================================================================
@@ -17027,7 +18327,7 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
 
     // 2. 設定值同步
     el['chk-bonus-stages'].checked = !!state.bonusUnlocked;
-    el['select-hint-cooldown'].value = String(state.hintCooldownMinutes);
+    syncHintWaitSetting(false);
     el['input-padlet-url'].value = state.padletUrl || DEFAULT_PADLET_URL;
 
     // 3. 完整詳解與閘門通行碼
@@ -17196,10 +18496,33 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       var extSolved = !!state.solvedExtensions[stageId];
       el['btn-finale-go-ext'].textContent = extSolved ? '✅ 查看延伸任務（已完成）' : '✨ 挑戰延伸任務（賺取線索）';
     }
+    // 自學直通版：破關宣言直接顯示下一關通關密語，玩家輸入後即可前往下一關。
+    // 課堂討論版不顯示，維持由老師提供通行碼。
+    if (el['finale-next-passcode']) {
+      var puzzleForCode = getPuzzleStage(stageId);
+      if (IS_SELF_VERSION && stageId < 7 && puzzleForCode && puzzleForCode.gatePasscode) {
+        el['finale-next-passcode'].innerHTML =
+          '🔐 下一關通關密語：<code>' + escapeHtml(puzzleForCode.gatePasscode) + '</code>' +
+          '<br><span style="font-size:0.88rem;font-weight:600;">記下密語，點下方按鈕輸入後即可直接挑戰下一關。</span>';
+        el['finale-next-passcode'].classList.remove('hidden');
+      } else if (IS_SELF_VERSION && stageId === 7) {
+        el['finale-next-passcode'].textContent = '🏆 已完成全部關卡，時空經緯儀重啟成功！';
+        el['finale-next-passcode'].classList.remove('hidden');
+      } else {
+        el['finale-next-passcode'].innerHTML = '';
+        el['finale-next-passcode'].classList.add('hidden');
+      }
+    }
     // 閘門按鈕文字
     if (el['btn-finale-open-gate']) {
       var gateOpen = !!state.gateUnlocked[stageId];
-      el['btn-finale-open-gate'].textContent = gateOpen ? '前往下一關 ➔' : '🔐 輸入教師通行碼 ➔';
+      el['btn-finale-open-gate'].textContent = gateOpen
+        ? '前往下一關 ➔'
+        : (IS_SELF_VERSION ? '🔐 輸入通關密語前往下一關 ➔' : '🔐 輸入教師通行碼 ➔');
+    }
+    if (el['btn-finale-replay-stage']) {
+      el['btn-finale-replay-stage'].dataset.armed = '';
+      el['btn-finale-replay-stage'].textContent = '🔁 再次重新挑戰本關';
     }
 
     if (global.VisualFX && typeof global.VisualFX.burstConfetti === 'function') {
@@ -17362,18 +18685,9 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       } else {
         safePlaySFX('error');
         fb.classList.add('error');
-        fb.textContent = '通行碼不正確，請確認是否已向老師領取本關通行碼！';
+        fb.textContent = IS_SELF_VERSION ? '通關密語不正確，請確認破關宣言上顯示的密語！' : '通行碼不正確，請確認是否已向老師領取本關通行碼！';
       }
     });
-
-    // 提示系統
-    el['btn-hint'].addEventListener('click', function () {
-      safePlaySFX('click');
-      renderHintModalContent();
-      openModal('modal-hint');
-    });
-
-    el['btn-submit-minitask'].addEventListener('click', submitMiniTask);
 
     // 線索筆記
     el['btn-clue-journal'].addEventListener('click', function () {
@@ -17462,9 +18776,22 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
     });
 
     el['select-hint-cooldown'].addEventListener('change', function (e) {
-      state.hintCooldownMinutes = Number(e.target.value);
+      if (e.target.value === 'custom') {
+        el['input-hint-cooldown-custom'].focus();
+        el['input-hint-cooldown-custom'].select();
+        return;
+      }
+      state.hintCooldownMinutes = normalizeHintWaitMinutes(e.target.value);
+      syncHintWaitSetting(true);
       saveState();
-      updateHintTimerDisplay();
+      safePlaySFX('click');
+    });
+
+    el['input-hint-cooldown-custom'].addEventListener('change', function (e) {
+      state.hintCooldownMinutes = normalizeHintWaitMinutes(e.target.value);
+      syncHintWaitSetting(true);
+      saveState();
+      safePlaySFX('click');
     });
 
     el['btn-save-padlet'].addEventListener('click', function () {
@@ -17489,8 +18816,11 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
     });
 
     el['btn-teacher-reset'].addEventListener('click', function () {
+      var prevHintWait = state.hintCooldownMinutes;
       clearSavedState();
       state = createDefaultState();
+      state.hintCooldownMinutes = prevHintWait;
+      syncHintWaitSetting(true);
       safePlaySFX('whoosh');
       closeModal('modal-teacher');
       renderAll();
@@ -17521,6 +18851,16 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       el['btn-replay-panoramic'].addEventListener('click', function () {
         safePlaySFX('click');
         showPanoramicVictory(state.currentStage, true);
+      });
+    }
+    if (el['btn-replay-stage']) {
+      el['btn-replay-stage'].addEventListener('click', function () {
+        armReplayConfirm(el['btn-replay-stage'], state.currentStage);
+      });
+    }
+    if (el['btn-finale-replay-stage']) {
+      el['btn-finale-replay-stage'].addEventListener('click', function () {
+        armReplayConfirm(el['btn-finale-replay-stage'], activeFinaleStageId || state.currentStage);
       });
     }
 
@@ -17619,7 +18959,7 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       el['music-popover-title'].textContent = st.trackTitle || '原聲配樂';
     }
     if (el['music-popover-meta']) {
-      var modeLabel = st.manualTrackLock ? '（手動指定曲目）' : '（隨關卡自動切換）';
+      var modeLabel = st.manualTrackLock ? '（試聽中・換關後自動恢復該關配樂）' : '（隨關卡自動切換）';
       el['music-popover-meta'].textContent = (st.trackInstruments || '') + ' ' + modeLabel;
     }
     if (el['btn-bgm-toggle']) {
@@ -17742,6 +19082,8 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
   // =========================================================================
   function init() {
     cacheElements();
+    loadHintWaitSetting();
+    applyVersionTexts();
     bindEvents();
 
     if (global.VisualFX && typeof global.VisualFX.init === 'function') {
@@ -17754,10 +19096,6 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
     initSoundtrackUI();
 
     renderAll();
-
-    // 每秒更新提示冷卻倒數
-    if (hintTickInterval) clearInterval(hintTickInterval);
-    hintTickInterval = setInterval(updateHintTimerDisplay, 1000);
   }
 
   if (document.readyState === 'loading') {
@@ -17779,7 +19117,7 @@ el.textContent = text; el.className = "bg5-msg" + (cls? " " + cls: "");
       var blob = new Blob([html], {type:'text/html;charset=utf-8'});
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
-      a.href = url; a.download = '時空經緯儀-數學密室逃脫-離線版.html';
+      a.href = url; a.download = (window.__GAME_VERSION === 'self' ? '數學密室逃脫-自學直通版.html' : '數學密室逃脫-課堂討論版.html');
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
     }catch(e){ /* 下載失敗時不中斷遊戲 */ }
